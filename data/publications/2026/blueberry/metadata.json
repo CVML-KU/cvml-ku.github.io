@@ -1,0 +1,26 @@
+{
+  "id": "blueberry",
+  "type": "misc",
+  "name": "AerialYield-B2D",
+  "title": "AerialYield-B2D: A Greenhouse Blueberry Dataset with Five-Stage Ripeness Masks and Fruit Counts",
+  "year": 2026,
+  "venue": "arXiv",
+  "status": "Preprint",
+  "area": "agriculture",
+  "authors": [
+    "Iyyakutti Iyappan Ganapathi",
+    "Afeefa Azam",
+    "Muhammad Owais",
+    "Irfan Hussain",
+    "Yusra Abdulrahman"
+  ],
+  "summary": "A blueberry image dataset with ripeness masks and image-level fruit counts.",
+  "image": "blueberry.png",
+  "imageAlt": "Original AerialYield-B2D figure showing greenhouse blueberry acquisition, ripeness masks, semantic maps, and dataset validation",
+  "imageSource": "https://arxiv.org/pdf/2608.16973",
+  "imageSourcePage": 2,
+  "imageSourceType": "pdf-figure",
+  "paper": "https://arxiv.org/abs/2608.16973",
+  "source": "https://arxiv.org/abs/2608.16973",
+  "arxiv": "https://arxiv.org/abs/2608.16973"
+}

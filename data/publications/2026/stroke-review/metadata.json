@@ -1,0 +1,29 @@
+{
+  "id": "stroke-review",
+  "type": "incollection",
+  "name": "Stroke Segmentation Review",
+  "title": "MRI acute/sub-acute ischemic stroke segmentation with deep learning: A comprehensive review",
+  "year": 2026,
+  "venue": "International Review of Cell and Molecular Biology",
+  "venueFull": "International Review of Cell and Molecular Biology",
+  "authors": [
+    "Mohammad Alshurbaji",
+    "Maregu Assefa",
+    "Said Boumaraf",
+    "Mohamed L. Seghier",
+    "Taimur Hassan",
+    "Muzammal Naseer",
+    "Kamal Taha",
+    "Naoufel Werghi"
+  ],
+  "summary": "A review of deep learning methods for segmenting acute and sub-acute ischemic stroke from MRI.",
+  "overview": "The chapter surveys MRI stroke segmentation methods, datasets, objectives, evaluation practices, and open research challenges.",
+  "paper": "https://doi.org/10.1016/bs.ircmb.2025.12.006",
+  "source": "https://doi.org/10.1016/bs.ircmb.2025.12.006",
+  "doi": "10.1016/bs.ircmb.2025.12.006",
+  "area": "medical",
+  "image": "publication-document.svg",
+  "imageKind": "document",
+  "imageAlt": "Publication details for Stroke Segmentation Review",
+  "imageSource": "Original CVMI-KU document thumbnail"
+}

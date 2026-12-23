@@ -1,0 +1,29 @@
+{
+  "id": "ducore",
+  "type": "article",
+  "name": "DUCore",
+  "title": "DUCore: Dual Uncertainty-Guided Consistency and Regional Contrastive Learning for Semi-Supervised Medical Image Segmentation",
+  "year": 2026,
+  "venue": "IEEE Journal of Biomedical and Health Informatics",
+  "venueFull": "IEEE Journal of Biomedical and Health Informatics",
+  "authors": [
+    "Maregu Assefa",
+    "Muzammal Naseer",
+    "Kumie Gedamu",
+    "Iyyakutti Iyappan Ganapathi",
+    "Syed Sadaf Ali",
+    "Mohamed L. Seghier",
+    "Ernesto Damiani",
+    "Naoufel Werghi"
+  ],
+  "summary": "Dual uncertainty guidance and regional contrastive learning for semi-supervised medical image segmentation.",
+  "overview": "DUCore weights uncertain prediction regions during consistency learning and uses regional contrastive learning to refine ambiguous lesion and organ boundaries.",
+  "paper": "https://doi.org/10.1109/jbhi.2026.3658836",
+  "source": "https://khazna.ku.ac.ae/en/publications/ducore-dual-uncertainty-guided-consistency-and-regional-contrasti/",
+  "doi": "10.1109/jbhi.2026.3658836",
+  "area": "medical",
+  "image": "publication-document.svg",
+  "imageKind": "document",
+  "imageAlt": "Publication details for DUCore",
+  "imageSource": "Original CVMI-KU document thumbnail"
+}

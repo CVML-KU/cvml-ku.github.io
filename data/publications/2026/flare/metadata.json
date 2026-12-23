@@ -1,0 +1,29 @@
+{
+  "id": "flare",
+  "type": "misc",
+  "name": "Flare Combustion Efficiency",
+  "title": "AI-Powered Flare Combustion Efficiency Estimation",
+  "year": 2026,
+  "venue": "arXiv",
+  "status": "Preprint",
+  "area": "industry",
+  "authors": [
+    "Afeefa Azam",
+    "Iyyakutti Iyappan Ganapathi",
+    "Fares Ossama Abdelhafez",
+    "Divya Velayudhan",
+    "Maregu Assefa Habtie",
+    "Hamad Karki",
+    "Khalid Yousef Al Awadhi",
+    "Naoufel Werghi"
+  ],
+  "summary": "Estimating flare combustion efficiency from thermal video using vision-language representations.",
+  "image": "flare.png",
+  "imageAlt": "Original figure showing thermal flare imagery and combustion efficiency trends in the Vision-Based Flare Analytics interface",
+  "imageSource": "https://arxiv.org/pdf/2609.11262",
+  "imageSourcePage": 3,
+  "imageSourceType": "pdf-figure",
+  "paper": "https://arxiv.org/abs/2609.11262",
+  "source": "https://arxiv.org/abs/2609.11262",
+  "arxiv": "https://arxiv.org/abs/2609.11262"
+}

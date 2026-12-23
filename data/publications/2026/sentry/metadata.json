@@ -1,0 +1,30 @@
+{
+  "id": "sentry",
+  "type": "inproceedings",
+  "name": "SENTRY",
+  "title": "SENTRY: SAM2-Enhanced Neighbor-Aware and Temporally Reasoned Memory for Visual Tracking",
+  "year": 2026,
+  "venue": "ECCV",
+  "venueFull": "European Conference on Computer Vision",
+  "area": "tracking",
+  "authors": [
+    "Mohamad Alansari",
+    "Yonathan Michael",
+    "Hasan AlMarzouqi",
+    "Muzammal Naseer",
+    "Naoufel Werghi",
+    "Sajid Javed"
+  ],
+  "summary": "Validating SAM2 tracking memories through neighboring trajectories and temporal consistency.",
+  "overview": "SENTRY checks segmentation candidates before writing them to a tracker's memory. Short candidate tracklets and cycle-consistent neighbor matching help reject unstable masks under occlusion and distractors without retraining.",
+  "image": "sentry.png",
+  "imageAlt": "SENTRY architecture showing candidate tracklets, cycle-consistent matching, neighbor updates, and memory refinement",
+  "imageSource": "https://hamadya.github.io/SENTRY/page/assets/architecture.png",
+  "paper": "https://arxiv.org/abs/2606.24449",
+  "github": "https://github.com/HamadYA/SENTRY",
+  "project": "https://hamadya.github.io/SENTRY/page/",
+  "source": "https://arxiv.org/abs/2606.24449",
+  "arxiv": "https://arxiv.org/abs/2606.24449",
+  "month": 9,
+  "featured": 2
+}

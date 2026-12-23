@@ -1,0 +1,197 @@
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,cp,mkdir,rm,readdir} from 'node:fs/promises';
+import {join} from 'node:path';
+import {chromium} from '@playwright/test';
+import {startManager} from './manager.mjs';
+import {importPaper} from './import-paper.mjs';
+import {library,root,selected,readLibrary,revision,folder,validate,identities,citation} from './library.mjs';
+
+const qa=join(root,'.qa');
+await mkdir(qa,{recursive:true});
+const temp=await mkdtemp(join(qa,'test-manager-'));
+const base=join(temp,'data','publications');
+const output=join(temp,'dist');
+const work=join(temp,'work');
+const source=await readLibrary();
+const before=revision(source);
+await cp(library,base,{recursive:true});
+const data=await readLibrary(base);
+const example=data.find(p=>p.id==='reform3d');
+assert.throws(()=>validate([...data,{...example,id:'copy',title:'Completely different title',paper:'https://example.org'}]),/Duplicate/);
+assert.throws(()=>validate([...data,{...example,id:'copy',arxiv:undefined,pdf:undefined,paper:'https://example.org'}]),/Duplicate/);
+assert.throws(()=>validate([...data,{...example,id:'copy',title:'Unpublished test',status:'Under review'}]),/public papers/);
+assert.throws(()=>validate([...data,{...example,id:'copy',title:'Bad URL',paper:'http://localhost/test'}]),/HTTPS/);
+assert.throws(()=>validate([...data,{...example,id:'../outside'}]),/Invalid paper ID/);
+assert.throws(()=>validate(data.map(p=>({...p,featured:undefined}))),/six papers/);
+assert.equal(identities({title:'My paper',paper:'https://arxiv.org/pdf/2501.12345v2.pdf'}).has('arxiv:2501.12345'),true);
+await assert.rejects(importPaper('https://example.org/untrusted',()=>assert.fail('Unexpected lookup')),/Use a DOI/);
+const mockLookup=async input=>importPaper(input,async url=>{
+  if(url==='https://arxiv.org/abs/2611.10062')return new Response('<meta name="citation_title" content="'+example.title+'"><meta name="citation_author" content="Assefa, Maregu"><meta name="citation_date" content="2026/11/06"><meta name="citation_arxiv_id" content="2611.10062">');
+  if(url==='https://arxiv.org/abs/2501.12345')return new Response('<meta name="citation_title" content="Test &amp; verification"><meta name="citation_author" content="Example, First"><meta name="citation_date" content="2025/01/01"><meta name="citation_arxiv_id" content="2501.12345">');
+  if(url==='https://api.crossref.org/works/10.1234/demo')return Response.json({message:{DOI:'10.1234/demo',title:['Test & verification'],type:'proceedings-article','container-title':['Test conference'],issued:{'date-parts':[[2026]]},author:[{given:'First',family:'Example'},{given:'Second',family:'Author'}]}});
+  return new Response('Not found',{status:404});
+});
+const m=await startManager({base,output,work,lookup:mockLookup,port:0});
+const browser=await chromium.launch({channel:'msedge',headless:true});
+const page=await browser.newPage({viewport:{width:1280,height:960}});
+const errors=[];
+page.setDefaultTimeout(9000);
+page.on('pageerror',e=>errors.push(e.message));
+const get=s=>page.locator(s);
+const input=name=>get('[name="'+name+'"]');
+const click=s=>get(s).click();
+const wait=async(selector,text)=>page.waitForFunction(([s,t])=>document.querySelector(s)?.innerText.includes(t),[selector,text]);
+async function apply(){
+  await click('#apply');
+  await get('#editor').waitFor({state:'hidden'});
+}
+async function lookup(query){
+  await get('#identifier').fill(query);
+  await click('#importer button');
+}
+async function save(){
+  await click('#save');
+  await click('#yes');
+  await wait('#message','Changes saved');
+}
+try{
+  const url=m.url;
+  const old=await (await fetch(url+'api/library')).json();
+  assert.equal((await fetch(url+'api/save',{method:'POST'})).status,403);
+  assert.equal((await fetch(url+'api/library',{headers:{Origin:'https://example.com'}})).status,403);
+  assert.equal((await fetch(url+'data/site.json')).status,404);
+  assert.equal((await fetch(url+'scripts/manager.mjs')).status,404);
+  await page.goto(url);
+  await get('#records tr').first().waitFor();
+  assert.equal(await get('#records tr').count(),data.length);
+  assert.equal(await get('#message').textContent(),'');
+  for(const width of [1280,820,390,320]){
+    await page.setViewportSize({width,height:940});
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow at '+width);
+    if(width===1280||width===390)await page.screenshot({path:join(qa,'manager-'+width+'.png')});
+  }
+  await click('#add');
+  assert(await get('#editor').evaluate(d=>d.scrollWidth<=d.clientWidth+1),'Mobile editor overflow');
+  await click('#cancel');
+  await page.setViewportSize({width:1280,height:920});
+  await get('#filter').selectOption('missing');
+  assert.equal(await get('#records tr').count(),data.filter(p=>p.imageKind==='document').length);
+  await get('#filter').selectOption('');
+  await lookup('https://arxiv.org/pdf/2611.10062');
+  await wait('#edit-message','Already in the library');
+  assert.equal(await input('id').inputValue(),'reform3d');
+  assert.equal(await input('authors').inputValue(),example.authors.join('\n'));
+  await click('#cancel');
+  await lookup('arXiv:2501.12345');
+  await get('#editor').waitFor();
+  assert.equal(await input('title').inputValue(),'Test & verification');
+  assert.equal(await input('month').inputValue(),'1');
+  assert.equal(await input('authors').inputValue(),'First Example');
+  await input('area').selectOption('tracking');
+  await input('github').fill('https://github.com/example/test');
+  await input('project').fill('https://example.org/demo');
+  await input('id').fill('test-case');
+  await get('#upload').setInputFiles(join(root,'public/assets','reform3d.jpg'));
+  await page.waitForFunction(()=>document.querySelector('#picture').src.startsWith('data:image/webp'));
+  await input('imageAlt').fill('Test figure');
+  await apply();
+  await click('[data-id="falcon"] .star');
+  await click('[data-id="test-case"] .star');
+  await click('#preview');
+  await get('#review').waitFor({timeout:30000});
+  assert.equal(revision(await readLibrary(base)),before,'Preview modified source data');
+  const preview=await browser.newPage();
+  await preview.goto(await get('#view-home').evaluate(a=>a.href));
+  assert.equal(await preview.locator('[data-paper]').count(),6);
+  assert.equal(await preview.locator('#paper-test-case').count(),1);
+  await preview.goto(await get('#view-archive').evaluate(a=>a.href));
+  assert.equal(await preview.locator('[data-paper]').count(),data.length+1);
+  await preview.locator('#paper-test-case [data-figure]').click();
+  await preview.locator('.dialog-image').evaluate(i=>i.decode());
+  await preview.close();
+  await save();
+  const first=await readLibrary(base);
+  assert.equal(first.length,data.length+1);
+  assert.equal(selected(first).at(-1).id,'test-case');
+  const newcomer=first.find(p=>p.id==='test-case');
+  assert.equal(newcomer.status,'Preprint');
+  const backup=(await readdir(join(work,'publication-backups')))[0];
+  assert.equal(revision(await readLibrary(join(work,'publication-backups',backup))),before);
+  const stale=await fetch(url+'api/save',{method:'POST',headers:{Origin:url.slice(0,-1),'Content-Type':'application/json'},body:JSON.stringify(old)});
+  assert.equal(stale.status,409);
+  await lookup('https://doi.org/10.1234/demo');
+  await click('#yes');
+  await get('#editor').waitFor();
+  assert.equal(await input('id').inputValue(),'test-case');
+  assert.equal(await input('year').inputValue(),'2026');
+  assert.equal(await input('authors').inputValue(),'First Example\nSecond Author');
+  assert.equal(await input('github').inputValue(),newcomer.github);
+  assert.equal(await input('arxiv').inputValue(),newcomer.paper);
+  assert.equal(await input('month').inputValue(),'','A preprint month should not carry over to an undated venue');
+  await input('month').selectOption('11');
+  await input('track').fill('E&D');
+  await apply();
+  await save();
+  const second=await readLibrary(base);
+  const updated=second.find(p=>p.id==='test-case');
+  assert.equal(second.length,first.length);
+  assert.equal(updated.year,2026);
+  assert.equal(updated.month,11);
+  await get('#filter').selectOption('featured');
+  const ids=await get('#records tr').evaluateAll(rows=>rows.map(row=>row.dataset.id));
+  assert.deepEqual(ids,selected(second).map(p=>p.id));
+  assert(ids.indexOf('test-case')<ids.indexOf('sentry'),'A more recent paper should lead an earlier conference');
+  await get('#filter').selectOption('');
+  assert.equal(updated.github,newcomer.github);
+  assert.equal(updated.project,newcomer.project);
+  assert.equal(updated.doi,'10.1234/demo');
+  assert.equal(updated.status,undefined);
+  assert.equal(updated.featured,newcomer.featured);
+  assert.equal(updated.imageAlt,newcomer.imageAlt);
+  assert.equal(updated.localFigure,true);
+  assert.equal(await readFile(join(folder(base,updated),'citation.bib'),'utf8'),citation(updated));
+  assert.match(citation(updated),/doi = \{10.1234\/demo\}/);
+  assert.match(citation(updated),/eprint = \{2501.12345\}/);
+  await assert.rejects(readFile(join(folder(base,newcomer),'metadata.json')),/ENOENT/);
+  await click('#add');
+  await input('title').fill('Manual record');
+  await input('id').fill('manual');
+  await input('authors').fill('Example Author');
+  await input('area').selectOption('medical');
+  await input('venue').fill('Example Venue');
+  await input('paper').fill('https://example.org/manual');
+  await input('doi').fill('10.1234/DEMO');
+  await click('#apply');
+  await wait('#edit-message','Duplicate');
+  await input('doi').fill('');
+  await apply();
+  await click('[data-id="test-case"] .edit');
+  await click('#remove');await click('#yes');
+  await click('[data-id="falcon"] .star');
+  await save();
+  const final=await readLibrary(base);
+  assert.equal(final.length,data.length+1);
+  assert(!final.some(p=>p.id==='test-case'));
+  assert.equal(final.find(p=>p.id==='manual').imageKind,'document');
+  const published=await readFile(join(output,'publications.html'),'utf8');
+  assert(!published.includes('paper-test-case'));
+  for(const filename of ['test-case.bib','test-case.webp','test-case-full.webp']){
+    await assert.rejects(readFile(join(output,'assets/papers',filename)),/ENOENT/);
+  }
+  assert(published.includes('paper-manual'));
+  for(const p of source){
+    const saved=final.find(q=>q.id===p.id);
+    for(const [key,value] of Object.entries(p))if(key!=='featured')assert.deepEqual(saved[key],value,p.id+' changed '+key);
+  }
+  assert.equal(revision(await readLibrary()),before);
+  assert.deepEqual(errors,[]);
+  console.log('PASS: isolated manager lifecycle, access restrictions, imports, duplicates, figure upload, draft preview, homepage selections, backups, stale writes, year changes, preprint promotion, manual entry and removal.');
+}catch(err){
+  console.error(await get('#message').textContent(),await get('#edit-message').textContent());
+  await page.screenshot({path:join(qa,'manager-error.png')});
+  throw err;
+}finally{
+  await browser.close();
+  await m.close();
+  await rm(temp,{recursive:true,force:true});
+}

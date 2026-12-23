@@ -1,0 +1,150 @@
+[
+  {
+    "id": "naoufel-werghi",
+    "name": "Naoufel Werghi",
+    "role": "Principal Investigator",
+    "affiliation": "Professor, Khalifa University",
+    "image": "naoufel-werghi.jpg",
+    "imageSource": "https://www.ku.ac.ae/wp-content/themes/khalifauniversity/faculty-uploads/25.%20Naoufel%20Werghi,%20KU214,%20Professor,%20EECS_11zon.jpg",
+    "links": [
+      {
+        "label": "Website",
+        "url": "https://naoufelwerghi.net/"
+      },
+      {
+        "label": "University",
+        "url": "https://www.ku.ac.ae/college-people/naoufel-werghi"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=G_2Xpm0AAAAJ&hl=en"
+      }
+    ],
+    "source": "https://github.com/CVML-KU"
+  },
+  {
+    "id": "yonathan-michael",
+    "name": "Yonathan Michael",
+    "role": "PhD Student",
+    "image": "yonathan-michael.jpg",
+    "imageSource": "Provided by Yonathan Michael",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=1NgtYpwAAAAJ&hl=en"
+      }
+    ],
+    "source": "https://scholar.google.com/citations?user=1NgtYpwAAAAJ&hl=en"
+  },
+  {
+    "id": "mohamad-alansari",
+    "name": "Mohamad Alansari",
+    "role": "PhD Student",
+    "image": "mohamad-alansari.jpg",
+    "imageSource": "Provided by the user",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=dLQ1jLkAAAAJ&hl=en"
+      }
+    ],
+    "source": "https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=dLQ1jLkAAAAJ"
+  },
+  {
+    "id": "natnael-takele",
+    "name": "Natnael Abule Takele",
+    "role": "PhD Student",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [],
+    "source": "User-supplied Document.docx"
+  },
+  {
+    "id": "maregu-assefa",
+    "name": "Maregu Assefa",
+    "role": "Postdoctoral Researcher",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=XR6wzDQAAAAJ"
+      }
+    ],
+    "source": "User-supplied Document.docx"
+  },
+  {
+    "id": "divya-velayudhan",
+    "name": "Divya Velayudhan",
+    "role": "Postdoctoral Researcher",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [],
+    "source": "User-supplied Document.docx"
+  },
+  {
+    "id": "moshira-abdalla",
+    "name": "Moshira Abdalla",
+    "role": "PhD Student",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?hl=en&user=CxSXAvYAAAAJ"
+      }
+    ],
+    "source": "User-supplied Document.docx"
+  },
+  {
+    "id": "mohammad-alshurbaji",
+    "name": "Mohammad Alshurbaji",
+    "role": "PhD Student",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": "mohammad-alshurbaji.jpg",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=10xh-QcAAAAJ&hl=en"
+      }
+    ],
+    "source": "User-supplied Document.docx",
+    "imageSource": "User-supplied Alsharbaji.jpg"
+  },
+  {
+    "id": "iyyakutti-ganapathi",
+    "name": "Iyyakutti Iyappan Ganapathi",
+    "role": "Postdoctoral Researcher",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=TMpGqLEAAAAJ"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/iyyakuttiiyappan"
+      }
+    ],
+    "source": "User-supplied Document.docx"
+  },
+  {
+    "id": "sicheng-zhang",
+    "name": "Sicheng Zhang",
+    "role": "PhD Student",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [],
+    "source": "User-supplied Document.docx"
+  },
+  {
+    "id": "hardik-sharma",
+    "name": "Hardik Sharma",
+    "role": "Master's Student",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [],
+    "source": "User-supplied Document.docx"
+  }
+]

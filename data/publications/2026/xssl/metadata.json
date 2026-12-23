@@ -1,0 +1,26 @@
+{
+  "id": "xssl",
+  "type": "article",
+  "name": "X-SSL",
+  "title": "X-SSL: Self-supervised X-ray Threat Detection with Zero-shot and Multi-modal Learning",
+  "year": 2026,
+  "venue": "Information Processing & Management",
+  "area": "security",
+  "authors": [
+    "Yonathan Michael",
+    "Mohamad Alansari",
+    "Abdelfatah Ahmed",
+    "Naoufel Werghi",
+    "Andreas Henschel"
+  ],
+  "summary": "Learning threat localization from unlabeled X-ray scans through multimodal pseudo-supervision.",
+  "overview": "X-SSL combines zero-shot region proposals, contrastive image-text clustering, and teacher-student distillation. It learns from unlabeled baggage scans to support downstream detection, segmentation, and classification.",
+  "image": "xssl.png",
+  "imageAlt": "X-SSL research overview showing multimodal learning and benchmark results",
+  "imageSource": "https://yonathan-kiflom.github.io/X-SSL/page/assets/IntroImagedraft.png",
+  "paper": "https://doi.org/10.1016/j.ipm.2025.104339",
+  "github": "https://github.com/yonathan-kiflom/X-SSL",
+  "project": "https://yonathan-kiflom.github.io/X-SSL/page/",
+  "source": "https://yonathan-kiflom.github.io/X-SSL/page/",
+  "doi": "10.1016/j.ipm.2025.104339"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "cldtracker",
+  "type": "article",
+  "name": "CLDTracker",
+  "title": "CLDTracker: A Comprehensive Language Description for Visual Tracking",
+  "year": 2025,
+  "venue": "Information Fusion",
+  "area": "tracking",
+  "authors": [
+    "Mohamad Alansari",
+    "Sajid Javed",
+    "Iyyakutti Iyappan Ganapathi",
+    "Sara Alansari",
+    "Muzammal Naseer"
+  ],
+  "summary": "Tracking objects with comprehensive textual descriptions that adapt over time.",
+  "overview": "CLDTracker combines visual features with a bag of class, attribute, semantic, and contextual descriptions. A temporal text feature update mechanism adapts the language representation as the target's appearance changes.",
+  "image": "cldtracker.png",
+  "imageAlt": "CLDTracker architecture combining a comprehensive textual branch and a visual branch for object tracking",
+  "imageSource": "https://raw.githubusercontent.com/HamadYA/CLDTracker/main/assets/CLDTracker.png",
+  "paper": "https://www.sciencedirect.com/science/article/pii/S1566253525004476",
+  "github": "https://github.com/HamadYA/CLDTracker",
+  "doi": "10.1016/j.inffus.2025.103374",
+  "arxiv": "https://arxiv.org/abs/2505.23704",
+  "source": "https://api.crossref.org/works/10.1016/j.inffus.2025.103374"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ambiguity-medical",
+  "type": "inproceedings",
+  "name": "Learning from Ambiguity",
+  "title": "Learning from Ambiguity: Uncertainty-Weighted Consistency and Structure-aware Contrastive Objectives for Medical Image Segmentation",
+  "year": 2026,
+  "venue": "ICIP",
+  "venueFull": "2026 IEEE International Conference on Image Processing (ICIP)",
+  "authors": [
+    "Maregu Assefa",
+    "Divya Velayudhan",
+    "Muzammal Naseer",
+    "Kumie Gedamu",
+    "Iyyakutti Iyappan Ganapathi",
+    "Naoufel Werghi"
+  ],
+  "summary": "Uncertainty-weighted consistency and structure-aware contrastive objectives for medical image segmentation.",
+  "overview": "The paper combines uncertainty-weighted consistency and structure-aware contrastive objectives to address ambiguous image structures in medical segmentation.",
+  "paper": "https://doi.org/10.1109/icip61757.2026.11630375",
+  "source": "https://doi.org/10.1109/icip61757.2026.11630375",
+  "doi": "10.1109/icip61757.2026.11630375",
+  "area": "medical",
+  "image": "publication-document.svg",
+  "imageKind": "document",
+  "imageAlt": "Publication details for Learning from Ambiguity",
+  "imageSource": "Original CVMI-KU document thumbnail"
+}

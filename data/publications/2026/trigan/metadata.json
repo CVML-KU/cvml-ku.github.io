@@ -1,0 +1,28 @@
+{
+  "id": "trigan",
+  "type": "article",
+  "name": "TriGAN-SiaMT",
+  "title": "TriGAN-SiaMT: A Triple-Segmentor Adversarial Network with Bounding Box Priors for Semi-Supervised Brain Lesion Segmentation",
+  "year": 2026,
+  "venue": "Pattern Recognition Letters",
+  "area": "medical",
+  "authors": [
+    "Mohammad Alshurbaji",
+    "Maregu Assefa",
+    "Ahmad Obeid",
+    "Mohamed L. Seghier",
+    "Taimur Hassan",
+    "Kamal Taha",
+    "Naoufel Werghi"
+  ],
+  "summary": "Combining bounding-box priors and three segmentor pathways under limited supervision.",
+  "overview": "TriGAN-SiaMT combines supervised, Siamese, and exponential moving average teacher pathways with adversarial learning and bounding-box priors. The authors evaluate brain lesion segmentation on ISLES 2022 and BraTS 2019.",
+  "image": "trigan.png",
+  "imageAlt": "TriGAN-SiaMT framework showing three segmentor pathways and bounding-box priors",
+  "imageSource": "https://raw.githubusercontent.com/MAlshurbaji/TriGAN-SiaMT/main/figures/Framework.png",
+  "paper": "https://doi.org/10.1016/j.patrec.2025.11.032",
+  "github": "https://github.com/MAlshurbaji/TriGAN-SiaMT",
+  "demo": "https://youtu.be/EUI6ZappxkQ",
+  "source": "https://github.com/MAlshurbaji/TriGAN-SiaMT",
+  "doi": "10.1016/j.patrec.2025.11.032"
+}

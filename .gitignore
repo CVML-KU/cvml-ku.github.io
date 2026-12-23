@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.research/
+.qa/
+.local/
+.env
+.env.*
+*.docx
+*.log
+.vscode/
+docs/CONTENT_AUDIT.md
+
+# Use only the small WebP profile images in the repository and on Pages.
+/public/assets/naoufel-werghi.jpg
+/public/assets/yonathan-michael.jpg
+/public/assets/mohamad-alansari.jpg
+/public/assets/mohammad-alshurbaji.jpg
+
+# Publication thumbnails are stored with their records in data/publications.
+/public/assets/previews/*
+!/public/assets/previews/*-panel.webp
+!/public/assets/previews/naoufel-werghi.jpg.webp
+!/public/assets/previews/yonathan-michael.jpg.webp
+!/public/assets/previews/mohamad-alansari.jpg.webp
+!/public/assets/previews/mohammad-alshurbaji.jpg.webp

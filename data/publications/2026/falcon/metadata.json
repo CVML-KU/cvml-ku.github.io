@@ -1,0 +1,30 @@
+{
+  "id": "falcon",
+  "type": "inproceedings",
+  "name": "FALCON",
+  "title": "FALCON: Functional Assembly and Language for Compositional Reasoning in X-ray",
+  "year": 2026,
+  "venue": "ECCV",
+  "area": "security",
+  "authors": [
+    "Yonathan Michael",
+    "Mohamad Alansari",
+    "Natnael Takele",
+    "Andreas Henschel",
+    "Naoufel Werghi"
+  ],
+  "summary": "Connecting visual grounding and compositional reasoning in X-ray baggage imagery.",
+  "overview": "FALCON connects segmentation-aware visual regions to an explicit intermediate state for component presence, compatibility, and scene-level risk. Its Falcon-X benchmark evaluates grounding and relational reasoning in cluttered X-ray scans.",
+  "image": "falcon.png",
+  "imageAlt": "FALCON research figure comparing visual grounding and language responses on an X-ray baggage scan",
+  "imageSource": "https://yonathan-kiflom.github.io/FALCON/page/assets/intro-figure-cropped.png",
+  "paper": "https://arxiv.org/abs/2606.25701",
+  "github": "https://github.com/yonathan-kiflom/FALCON",
+  "project": "https://yonathan-kiflom.github.io/FALCON/page/",
+  "dataset": "https://huggingface.co/datasets/JonathanJMK/falcon-x",
+  "weights": "https://huggingface.co/JonathanJMK/FALCON",
+  "source": "https://yonathan-kiflom.github.io/FALCON/page/",
+  "month": 9,
+  "featured": 3,
+  "arxiv": "https://arxiv.org/abs/2606.25701"
+}

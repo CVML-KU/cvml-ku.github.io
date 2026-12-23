@@ -1,0 +1,27 @@
+{
+  "id": "xaclip",
+  "type": "inproceedings",
+  "name": "XA-CLIP",
+  "title": "XA-CLIP: Towards Zero-Shot Threat Classification via Cross-Modal Alignment in X-ray Security Imaging",
+  "year": 2025,
+  "venue": "ADACIS",
+  "venueFull": "2025 IEEE International Conference on Advances in Data-Driven Analytics And Intelligent Systems (ADACIS)",
+  "area": "security",
+  "authors": [
+    "Natnael Abule Takele",
+    "Divya Velayudhan",
+    "Abdelfatah Ahmed",
+    "Iyyakutti Iyappan Ganapathi",
+    "Sarra Ben Abbes",
+    "Hasan Al Marzouqi",
+    "Naoufel Werghi"
+  ],
+  "summary": "Cross-modal alignment for zero-shot threat classification in X-ray security images.",
+  "paper": "https://ieeexplore.ieee.org/document/11436439",
+  "doi": "10.1109/adacis65663.2025.11436439",
+  "source": "https://api.crossref.org/works/10.1109/adacis65663.2025.11436439",
+  "image": "publication-document.svg",
+  "imageKind": "document",
+  "imageAlt": "Publication details for XA-CLIP",
+  "imageSource": "Original CVMI-KU document thumbnail"
+}

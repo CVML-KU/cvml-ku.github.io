@@ -1,0 +1,25 @@
+{
+  "id": "xsslext",
+  "type": "inproceedings",
+  "name": "X-SSLext",
+  "title": "X-SSLext: Semantic Prototype Self-Distillation for Proposal-Based X-Ray Threat Representation",
+  "year": 2026,
+  "venue": "ICIP",
+  "venueFull": "2026 IEEE International Conference on Image Processing (ICIP)",
+  "area": "security",
+  "authors": [
+    "Yonathan Michael",
+    "Mohamad Alansari",
+    "Andreas Henschel",
+    "Naoufel Werghi"
+  ],
+  "summary": "Semantic prototype self-distillation for proposal-based representations of X-ray threats.",
+  "paper": "https://ieeexplore.ieee.org/document/11630557",
+  "github": "https://github.com/yonathan-kiflom/X-SSL/tree/main/ext",
+  "doi": "10.1109/icip61757.2026.11630557",
+  "source": "https://api.crossref.org/works/10.1109/icip61757.2026.11630557",
+  "image": "publication-document.svg",
+  "imageKind": "document",
+  "imageAlt": "Publication details for X-SSLext",
+  "imageSource": "Original CVMI-KU document thumbnail"
+}

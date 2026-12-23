@@ -1,0 +1,29 @@
+{
+  "id": "dycon",
+  "type": "inproceedings",
+  "name": "DyCON",
+  "title": "DyCON: Dynamic Uncertainty-aware Consistency and Contrastive Learning for Semi-supervised Medical Image Segmentation",
+  "year": 2025,
+  "venue": "CVPR",
+  "area": "medical",
+  "authors": [
+    "Maregu Assefa",
+    "Muzammal Naseer",
+    "Iyyakutti Iyappan Ganapathi",
+    "Syed Sadaf Ali",
+    "Mohamed L. Seghier",
+    "Naoufel Werghi"
+  ],
+  "summary": "Uncertainty-aware learning for medical image segmentation with fewer labeled examples.",
+  "overview": "DyCON introduces an uncertainty-aware consistency loss and a focal entropy-aware contrastive loss. Together, they address uncertain regions and class imbalance in semi-supervised medical image segmentation.",
+  "image": "dycon.jpg",
+  "imageAlt": "DyCON qualitative comparison of medical image segmentation results",
+  "imageSource": "https://dycon25.github.io/dycon_seg_results.jpg",
+  "paper": "https://arxiv.org/abs/2504.04566",
+  "github": "https://github.com/CVML-KU/DyCON",
+  "project": "https://dycon25.github.io/",
+  "source": "https://dycon25.github.io/",
+  "month": 6,
+  "featured": 6,
+  "arxiv": "https://arxiv.org/abs/2504.04566"
+}

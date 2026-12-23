@@ -1,0 +1,29 @@
+{
+  "id": "prismx",
+  "type": "article",
+  "name": "PRISM-X",
+  "title": "PRISM-X: Progressive semi-supervised threat detection in X-ray scans with self-guided multimodal refinement",
+  "year": 2026,
+  "venue": "Information Processing & Management",
+  "area": "security",
+  "authors": [
+    "Abdelfatah Ahmed",
+    "Mohammad Irshaid",
+    "Mohamad Alansari",
+    "Divya Velayudhan",
+    "Mohammed Tarnini",
+    "Mohammed El-Amine Azz",
+    "Naser Al-Khalayleh",
+    "Taimur Hassan",
+    "Ernesto Damiani",
+    "Naoufel Werghi"
+  ],
+  "summary": "Progressive threat detection using pseudo-labels, multimodal grounding, and contrastive refinement.",
+  "overview": "PRISM-X combines pseudo-label generation, region-level multimodal grounding, and contrastive refinement in a semi-supervised detection pipeline for cluttered X-ray baggage scans. Evaluations cover SIXray and CLCXray.",
+  "image": "prismx.jpg",
+  "imageAlt": "PRISM-X pipeline with self-supervised feature learning, pseudo-label generation, and vision-language detection and alignment",
+  "imageSource": "https://ars.els-cdn.com/content/image/1-s2.0-S0306457326000324-gr2_lrg.jpg",
+  "paper": "https://doi.org/10.1016/j.ipm.2026.104640",
+  "doi": "10.1016/j.ipm.2026.104640",
+  "source": "https://api.crossref.org/works/10.1016/j.ipm.2026.104640"
+}

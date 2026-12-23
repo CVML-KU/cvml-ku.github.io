@@ -1,0 +1,23 @@
+{
+  "id": "tfplg",
+  "type": "article",
+  "name": "TFPLG",
+  "title": "Training-Free VLM-Based Pseudo Label Generation for Video Anomaly Detection",
+  "year": 2025,
+  "venue": "IEEE Access",
+  "area": "security",
+  "authors": [
+    "Moshira Abdalla",
+    "Sajid Javed"
+  ],
+  "summary": "Training-free pseudo-label generation using vision-language alignment for weakly supervised video anomaly detection.",
+  "overview": "TFPLG uses CLIP-based vision-language alignment to produce pseudo-labels for video segments. The released framework includes visual and fine-grained classification branches alongside pseudo-label generation.",
+  "image": "tfplg.png",
+  "imageAlt": "TFPLG framework diagram showing CLIP encoders and three classification and pseudo-label branches",
+  "imageSource": "https://raw.githubusercontent.com/MoshiraAbdalla/TFPLG_VAD/main/TFPLG_framework.png",
+  "paper": "https://doi.org/10.1109/ACCESS.2025.3573594",
+  "github": "https://github.com/MoshiraAbdalla/TFPLG_VAD",
+  "demo": "https://moshiraabdalla.github.io/videos/trainingfreePL_xd.mp4",
+  "source": "https://github.com/MoshiraAbdalla/TFPLG_VAD",
+  "doi": "10.1109/ACCESS.2025.3573594"
+}

@@ -1,0 +1,144 @@
+[
+  {
+    "name": "dera.webp",
+    "bytes": 346356,
+    "url": "https://yonathan-kiflom.github.io/DERA/page/assets/fig1-motivation.webp"
+  },
+  {
+    "name": "falcon.png",
+    "bytes": 1197607,
+    "url": "https://yonathan-kiflom.github.io/FALCON/page/assets/intro-figure-cropped.png"
+  },
+  {
+    "name": "iedxray.png",
+    "bytes": 278474,
+    "url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41597-026-07263-7/MediaObjects/41597_2026_7263_Fig1_HTML.png"
+  },
+  {
+    "name": "xssl.png",
+    "bytes": 3707765,
+    "url": "https://yonathan-kiflom.github.io/X-SSL/page/assets/IntroImagedraft.png"
+  },
+  {
+    "name": "trigan.png",
+    "bytes": 256992,
+    "url": "https://raw.githubusercontent.com/MAlshurbaji/TriGAN-SiaMT/main/figures/Framework.png"
+  },
+  {
+    "name": "dycon.jpg",
+    "bytes": 1314785,
+    "url": "https://dycon25.github.io/dycon_seg_results.jpg"
+  },
+  {
+    "name": "stingbee.png",
+    "bytes": 369112,
+    "url": "https://raw.githubusercontent.com/Divs1159/STING-BEE/main/images/TopFig1.png"
+  },
+  {
+    "name": "vad-survey.png",
+    "bytes": 108230,
+    "url": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs00521-025-11659-8/MediaObjects/521_2025_11659_Fig1_HTML.png"
+  },
+  {
+    "name": "tfplg.png",
+    "bytes": 1004571,
+    "url": "https://raw.githubusercontent.com/MoshiraAbdalla/TFPLG_VAD/main/TFPLG_framework.png"
+  },
+  {
+    "name": "sparrow.webp",
+    "bytes": 775128,
+    "url": "https://risys-lab.github.io/SPARROW/static/sparrow_pipeline.webp"
+  },
+  {
+    "name": "sentry.png",
+    "bytes": 346217,
+    "url": "https://hamadya.github.io/SENTRY/page/assets/architecture.png"
+  },
+  {
+    "name": "publication-document.svg",
+    "bytes": 1379,
+    "source": "Original CVMI-KU document thumbnail",
+    "type": "original-site-artwork"
+  },
+  {
+    "name": "prismx.jpg",
+    "bytes": 943253,
+    "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0306457326000324-gr2_lrg.jpg"
+  },
+  {
+    "name": "muot3m.png",
+    "bytes": 715253,
+    "url": "https://arxiv.org/html/2602.18006v1/Images/Tracker_Diagram.png"
+  },
+  {
+    "name": "cldtracker.png",
+    "bytes": 1061335,
+    "url": "https://raw.githubusercontent.com/HamadYA/CLDTracker/main/assets/CLDTracker.png"
+  },
+  {
+    "name": "reform3d.jpg",
+    "bytes": 126666,
+    "url": "https://endarzboy.github.io/reform3d-website/assets/reform3d_arch.jpg"
+  },
+  {
+    "name": "mllm-hwsi.png",
+    "bytes": 735787,
+    "url": "https://raw.githubusercontent.com/BasitAlawode/MLLM-HWSI/main/assets/overview.png"
+  },
+  {
+    "name": "cells-wsi.png",
+    "bytes": 2341561,
+    "url": "https://arxiv.org/html/2608.03508v2/figures/simplifiedMrHIPT_Final_23_10_2.png"
+  },
+  {
+    "name": "flare.png",
+    "bytes": 2748570,
+    "url": "https://arxiv.org/pdf/2609.11262",
+    "type": "pdf-figure",
+    "page": 3
+  },
+  {
+    "name": "blueberry.png",
+    "bytes": 1905673,
+    "url": "https://arxiv.org/pdf/2608.16973",
+    "type": "pdf-figure",
+    "page": 2
+  },
+  {
+    "name": "aquaticclip.png",
+    "bytes": 503464,
+    "url": "https://raw.githubusercontent.com/BasitAlawode/AquaticCLIP/main/images/model.png"
+  },
+  {
+    "name": "naoufel-werghi.jpg",
+    "bytes": 456364,
+    "url": "https://www.ku.ac.ae/wp-content/themes/khalifauniversity/faculty-uploads/25.%20Naoufel%20Werghi,%20KU214,%20Professor,%20EECS_11zon.jpg"
+  },
+  {
+    "name": "yonathan-michael.jpg",
+    "bytes": 650757,
+    "source": "Provided by Yonathan Michael"
+  },
+  {
+    "name": "mohamad-alansari.jpg",
+    "bytes": 112404,
+    "source": "Provided by the user"
+  },
+  {
+    "name": "mohammad-alshurbaji.jpg",
+    "bytes": 68794,
+    "source": "User-supplied Alsharbaji.jpg"
+  },
+  {
+    "name": "research-fields.webp",
+    "type": "original-site-artwork",
+    "source": "AI-generated editorial illustrations for six research areas, separate from original paper figures",
+    "bytes": 455334
+  },
+  {
+    "name": "newsreader.woff2",
+    "url": "https://cdn.jsdelivr.net/npm/@fontsource-variable/newsreader@5.3.1/files/newsreader-latin-standard-normal.woff2",
+    "license": "OFL-Newsreader.txt",
+    "bytes": 132000
+  }
+]

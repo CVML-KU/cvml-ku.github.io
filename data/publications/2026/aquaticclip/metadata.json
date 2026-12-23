@@ -1,0 +1,25 @@
+{
+  "id": "aquaticclip",
+  "type": "article",
+  "name": "AquaticCLIP",
+  "title": "AquaticCLIP: A Vision-Language Foundation Model and Dataset for Underwater Scene Analysis",
+  "year": 2026,
+  "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+  "area": "underwater",
+  "authors": [
+    "Basit Alawode",
+    "Iyyakutti Iyappan Ganapathi",
+    "Sajid Javed",
+    "Mohammed Bennamoun",
+    "Arif Mahmood"
+  ],
+  "summary": "Aligning images and language for underwater detection, segmentation, classification, and counting.",
+  "image": "aquaticclip.png",
+  "imageAlt": "AquaticCLIP architecture with underwater image-text data and prompt-guided vision and language encoders",
+  "imageSource": "https://raw.githubusercontent.com/BasitAlawode/AquaticCLIP/main/images/model.png",
+  "paper": "https://doi.org/10.1109/TNNLS.2026.3657138",
+  "github": "https://github.com/BasitAlawode/AquaticCLIP",
+  "source": "https://khazna.ku.ac.ae/en/publications/aquaticclip-a-vision-language-foundation-model-and-dataset-for-un/",
+  "month": 8,
+  "doi": "10.1109/TNNLS.2026.3657138"
+}

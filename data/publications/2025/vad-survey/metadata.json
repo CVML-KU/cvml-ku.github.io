@@ -1,0 +1,24 @@
+{
+  "id": "vad-survey",
+  "type": "article",
+  "name": "Video Anomaly Detection",
+  "title": "Video Anomaly Detection in 10 Years: A Survey and Outlook",
+  "year": 2025,
+  "venue": "Neural Computing and Applications",
+  "area": "security",
+  "authors": [
+    "Moshira Abdalla",
+    "Sajid Javed",
+    "Muaz Al Radi",
+    "Anwaar Ulhaq",
+    "Naoufel Werghi"
+  ],
+  "summary": "A survey of learning paradigms, vision-language models, and open challenges in video anomaly detection.",
+  "overview": "This review organizes deep learning approaches to video anomaly detection across supervised, weakly supervised, self-supervised, semi-supervised, and unsupervised settings. It examines datasets, feature extraction, learning methods, and future directions.",
+  "image": "vad-survey.png",
+  "imageAlt": "Published video anomaly detection survey chart comparing AUC results on UCF-Crime and ShanghaiTech",
+  "imageSource": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs00521-025-11659-8/MediaObjects/521_2025_11659_Fig1_HTML.png",
+  "paper": "https://link.springer.com/article/10.1007/s00521-025-11659-8",
+  "source": "https://link.springer.com/article/10.1007/s00521-025-11659-8",
+  "doi": "10.1007/s00521-025-11659-8"
+}

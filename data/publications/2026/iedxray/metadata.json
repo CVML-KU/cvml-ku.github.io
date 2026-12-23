@@ -1,0 +1,25 @@
+{
+  "id": "iedxray",
+  "type": "article",
+  "name": "IEDXray",
+  "title": "A Benchmark Dataset for Concealed Improvised Explosive Device Detection in X-ray Security Imaging",
+  "year": 2026,
+  "venue": "Scientific Data",
+  "area": "security",
+  "authors": [
+    "Natnael Abule Takele",
+    "Divya Velayudhan",
+    "Dwarikanath Mahapatra",
+    "Hasan AlMarzouqi",
+    "Naoufel Werghi"
+  ],
+  "summary": "A dataset and benchmark for detecting concealed threats in realistic X-ray screening scenes.",
+  "overview": "IEDXray provides X-ray imagery with bounding-box and caption annotations across varied concealment and clutter conditions. The paper benchmarks detection models and describes the dataset collection and evaluation protocols.",
+  "image": "iedxray.png",
+  "imageAlt": "Published IEDXray dataset figure with representative annotated X-ray scans",
+  "imageSource": "https://media.springernature.com/lw685/springer-static/image/art%3A10.1038%2Fs41597-026-07263-7/MediaObjects/41597_2026_7263_Fig1_HTML.png",
+  "paper": "https://www.nature.com/articles/s41597-026-07263-7",
+  "github": "https://github.com/Natnael-gh/IEDXray",
+  "source": "https://www.nature.com/articles/s41597-026-07263-7",
+  "doi": "10.1038/s41597-026-07263-7"
+}

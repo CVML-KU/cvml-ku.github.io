@@ -1,0 +1,30 @@
+{
+  "id": "sparrow",
+  "type": "inproceedings",
+  "name": "SPARROW",
+  "title": "SPARROW: Learning Spatial Precision and Temporal Referential Consistency in Pixel-Grounded Video MLLMs",
+  "year": 2026,
+  "venue": "CVPR",
+  "venueFull": "IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+  "area": "tracking",
+  "authors": [
+    "Mohamad Alansari",
+    "Naufal Suryanto",
+    "Divya Velayudhan",
+    "Sajid Javed",
+    "Naoufel Werghi",
+    "Muzammal Naseer"
+  ],
+  "summary": "Pixel-grounded video understanding with spatially precise masks and temporally consistent references.",
+  "overview": "SPARROW combines target-specific tracked features with box and segmentation prompts to improve pixel grounding across videos. It supports referential segmentation, visual grounding, and grounded conversation.",
+  "image": "sparrow.webp",
+  "imageAlt": "SPARROW architecture with spatial and temporal encoders, box and segmentation prompts, and SAM2 decoding",
+  "imageSource": "https://risys-lab.github.io/SPARROW/static/sparrow_pipeline.webp",
+  "paper": "https://arxiv.org/abs/2603.12382",
+  "github": "https://github.com/RISys-Lab/SPARROW",
+  "project": "https://risys-lab.github.io/SPARROW/",
+  "source": "https://arxiv.org/abs/2603.12382",
+  "month": 6,
+  "featured": 4,
+  "arxiv": "https://arxiv.org/abs/2603.12382"
+}

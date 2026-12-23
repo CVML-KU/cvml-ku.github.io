@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publication manager · CVMI-KU</title>
+  <link rel="icon" href="/assets/lab-logo.jpg">
+  <link rel="stylesheet" href="/manager.css">
+  <script type="module" src="/manager.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="brand"><img src="/assets/lab-logo.jpg" alt="" width="48" height="48">CVMI-KU <span>Local workspace</span></div>
+    <div class="actions"><span id="dirty"></span><button id="preview">Preview site</button><button id="save" class="primary" disabled>Save changes</button></div>
+  </div></header>
+  <main class="wrap">
+    <div class="heading"><h1>Publications</h1><button id="add" class="primary">＋ Add publication</button></div>
+    <div id="metrics"></div>
+    <form id="importer">
+      <label for="identifier">Import a paper</label>
+      <div class="lookup"><input type="text" id="identifier" placeholder="DOI, arXiv ID or URL" required maxlength="500"><button>Import</button></div>
+    </form>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div id="review" hidden>Draft preview <a id="view-home" target="_blank" rel="noopener">Homepage ↗</a> <a id="view-archive" target="_blank" rel="noopener">All publications ↗</a></div>
+    <div class="toolbar"><h2>Library</h2>
+      <div><input type="search" id="find" placeholder="Find papers" aria-label="Find papers">
+        <select id="filter" aria-label="Show records"><option value="">All records</option><option value="featured">Homepage</option><option value="preprint">Preprints</option><option value="missing">Missing figures</option></select></div>
+    </div>
+    <p id="hint">Star six papers for the homepage. The newest papers appear first, by year and month.</p>
+    <div class="table"><table>
+      <thead><tr><th>Featured</th><th>Publication</th><th>Venue</th><th>Year</th><th>Status</th><th>Links</th><th><span class="sr">Actions</span></th></tr></thead>
+      <tbody id="records"></tbody>
+    </table><p id="empty" hidden>No matching papers.</p></div>
+  </main>
+  <dialog id="editor" aria-labelledby="form-title">
+    <form id="edit-form">
+      <div class="heading"><h2 id="form-title">Add publication</h2><button type="button" class="plain" id="close" aria-label="Close editor">×</button></div>
+      <div id="edit-message" role="alert"></div>
+      <div class="fields">
+        <label class="wide">Official title<textarea name="title" rows="2" required maxlength="800"></textarea></label>
+        <label>Short name<input name="name" placeholder="Defaults to the title"></label>
+        <label>Stable ID<input name="id" pattern="[a-z0-9][a-z0-9\-]{0,79}" placeholder="Generated from the title"></label>
+        <label class="wide">Authors in publication order, one per line<textarea name="authors" required rows="4"></textarea></label>
+        <label>Status<select name="status"><option value="">Published</option><option value="Accepted">Accepted</option><option value="Preprint">Public arXiv preprint</option></select></label>
+        <label>Year<input name="year" type="number" required min="1900" max="2100"></label>
+        <label class="wide">Publication or conference month<select name="month"><option value="">Unknown</option></select></label>
+        <label>Venue<input name="venue" required placeholder="e.g. NeurIPS"></label>
+        <label>Track<input name="track" placeholder="e.g. E&amp;D"></label>
+        <label>Research area<select name="area" required><option value="">Choose an area</option></select></label>
+        <label>Citation type<select name="type"><option value="inproceedings">Conference</option><option value="article">Journal</option><option value="incollection">Book chapter</option><option value="misc">Preprint or other</option></select></label>
+        <label class="wide">Full venue for BibTeX<input name="venueFull" placeholder="Optional"></label>
+        <label>Distinction<input name="distinction" placeholder="Optional"></label>
+        <label>DOI<input name="doi" placeholder="10.…"></label>
+        <h3 class="wide">Resources</h3>
+        <p class="wide">Use verified HTTPS links. Leave unavailable resources empty. Preprints need a public arXiv paper link.</p>
+        <label class="wide">Paper URL<input name="paper" type="url" required></label>
+        <label>Project page<input name="project" type="url"></label>
+        <label>GitHub<input name="github" type="url"></label>
+        <label>PDF<input name="pdf" type="url"></label>
+        <label>arXiv record<input name="arxiv" type="url"></label>
+        <label>Dataset<input name="dataset" type="url"></label>
+        <label>Model weights<input name="weights" type="url"></label>
+        <label>Demo<input name="demo" type="url"></label>
+        <label>Metadata source<input name="source" type="url" placeholder="Defaults to Paper URL"></label>
+        <h3 class="wide">Research figure</h3>
+        <div class="wide upload">
+          <img id="picture" alt="Current thumbnail">
+          <label>Upload or replace figure<input id="upload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+          <button type="button" id="reset-image">Reset</button>
+        </div>
+        <label class="wide">Image description<input name="imageAlt"></label>
+        <label class="wide">Figure source URL<input name="imageSource" type="url"></label>
+        <label class="wide">Summary<textarea name="summary" rows="2"></textarea></label>
+        <label class="wide">Overview<textarea name="overview" rows="3"></textarea></label>
+      </div>
+      <div class="bottom"><button type="button" class="danger" id="remove">Remove</button><button type="button" id="cancel">Cancel</button><button class="primary" id="apply">Apply to draft</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirmation"><h2 id="confirmation">Confirm</h2><p id="question"></p>
+    <div class="actions"><button id="no">Cancel</button><button class="primary" id="yes">Confirm</button></div></dialog>
+</body>
+</html>

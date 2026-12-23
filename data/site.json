@@ -1,0 +1,176 @@
+{
+  "name": "CVMI-KU",
+  "logo": "lab-logo.jpg",
+  "fullName": "Computer Vision and Machine Intelligence Lab",
+  "university": "Khalifa University",
+  "location": "Abu Dhabi, United Arab Emirates",
+  "email": "naoufel.werghi@ku.ac.ae",
+  "github": "https://github.com/CVML-KU",
+  "universityUrl": "https://www.ku.ac.ae/",
+  "featuredFigures": [
+    {
+      "paper": "dera",
+      "label": "X-ray threat detection",
+      "alt": "DERA detection boxes around a knife and scissors among overlapping items in a baggage X-ray",
+      "panel": [2112, 744, 645, 401]
+    },
+    {
+      "paper": "dycon",
+      "label": "MRI segmentation",
+      "alt": "DyCON segmentation overlay on a brain MRI from BraTS 2019",
+      "panel": [2204, 495, 405, 405]
+    },
+    {
+      "paper": "flare",
+      "label": "Gas flare analysis",
+      "alt": "Thermal view of a gas flare from the combustion efficiency study",
+      "panel": [328, 433, 849, 849]
+    },
+    {
+      "paper": "blueberry",
+      "label": "Blueberry ripeness",
+      "alt": "AerialYield-B2D greenhouse blueberries with color masks marking ripeness stages",
+      "panel": [1476, 511, 547, 326]
+    }
+  ],
+  "researchAreas": [
+    {
+      "id": "xray-ct-security",
+      "name": "Automated Threat Detection in X-ray and CT Imagery for Advanced Border and Access Security",
+      "description": "We develop systems that find concealed items in baggage, even when objects overlap in a scan.",
+      "focus": "Autonomous Baggage Security Systems",
+      "tags": [
+        "X-ray & CT",
+        "Baggage screening"
+      ],
+      "icon": "scan",
+      "color": "purple",
+      "source": "https://naoufelwerghi.net/research#xray",
+      "publicationArea": "security",
+      "label": "X-ray and CT security"
+    },
+    {
+      "id": "digital-pathology",
+      "name": "Computer Vision for Digital Pathology",
+      "description": "We study how models can connect individual cells to patterns across a whole tissue slide.",
+      "tags": [
+        "Histopathology",
+        "Image analysis"
+      ],
+      "icon": "pathology",
+      "color": "teal",
+      "source": "https://naoufelwerghi.net/research#analyze",
+      "label": "Digital pathology"
+    },
+    {
+      "id": "radiology",
+      "name": "Radiology Medical Image Analysis",
+      "description": "We use MRI, CT and X-ray images to locate and measure regions affected by disease.",
+      "tags": [
+        "X-ray · MRI · CT",
+        "Segmentation"
+      ],
+      "icon": "medical",
+      "color": "teal",
+      "source": "https://naoufelwerghi.net/research#radiology",
+      "publicationArea": "medical",
+      "label": "Radiology"
+    },
+    {
+      "id": "crowd-tracking",
+      "name": "Intruder Detection and Tracking in a Uniform Appearance Crowd",
+      "description": "We study how to follow an individual through a crowd when clothing and appearance offer few clues.",
+      "tags": [
+        "Crowd tracking",
+        "Person identification"
+      ],
+      "icon": "crowd",
+      "color": "purple",
+      "source": "https://naoufelwerghi.net/research#intruder-detection",
+      "label": "Crowd tracking"
+    },
+    {
+      "id": "flare-analytics",
+      "name": "Vision-Based Flare Analytics",
+      "description": "We use thermal video to estimate how efficiently industrial gas flares burn.",
+      "tags": [
+        "Visual monitoring",
+        "Industrial inspection"
+      ],
+      "icon": "flare",
+      "color": "purple",
+      "source": "https://naoufelwerghi.net/research#flare-analytics",
+      "label": "Flare analytics"
+    },
+    {
+      "id": "smart-farming",
+      "name": "Computer Vision for Smart Farming",
+      "description": "We use images to count fruit, estimate ripeness and identify signs of plant disease.",
+      "tags": [
+        "Crop maturity",
+        "Plant disease"
+      ],
+      "icon": "leaf",
+      "color": "teal",
+      "source": "https://naoufelwerghi.net/research#smart-farming",
+      "label": "Smart farming"
+    },
+    {
+      "id": "speech-audio",
+      "name": "Speech Audio Analytics",
+      "description": "We study how to identify speakers when background noise or changes in emotion alter the sound of their voice.",
+      "tags": [
+        "Speaker identification",
+        "Robust audio"
+      ],
+      "icon": "audio",
+      "color": "purple",
+      "source": "https://naoufelwerghi.net/research#audio-analytics",
+      "label": "Speech and audio"
+    }
+  ],
+  "publicationAreas": [
+    {
+      "id": "security",
+      "name": "Surveillance & Inspection",
+      "description": "Understanding complex scenes for safer environments. Our work spans X-ray baggage screening, visual grounding, and video anomaly detection.",
+      "tags": [
+        "X-ray imaging",
+        "Vision-language models",
+        "Video understanding"
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "medical",
+      "name": "Medical Imaging",
+      "description": "Learning to interpret medical images with limited annotations. We investigate segmentation, consistency learning, and uncertainty in complex imaging data.",
+      "tags": [
+        "Image segmentation",
+        "Semi-supervised learning",
+        "Uncertainty"
+      ],
+      "color": "teal"
+    },
+    {
+      "id": "tracking",
+      "name": "Visual Tracking & Video Understanding",
+      "color": "purple"
+    },
+    {
+      "id": "underwater",
+      "name": "Underwater Vision",
+      "color": "teal"
+    },
+    {
+      "id": "industry",
+      "name": "Industrial Visual Analytics",
+      "color": "purple"
+    },
+    {
+      "id": "agriculture",
+      "name": "Agricultural Vision",
+      "color": "teal"
+    }
+  ]
+}

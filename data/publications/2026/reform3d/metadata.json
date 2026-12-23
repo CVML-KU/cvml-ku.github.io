@@ -1,0 +1,31 @@
+{
+  "id": "reform3d",
+  "type": "inproceedings",
+  "name": "REFORM-3D",
+  "title": "REFORM-3D: A Representation-Centric Evaluation Framework for 3D Medical Vision Foundation Models",
+  "year": 2026,
+  "venue": "NeurIPS",
+  "venueFull": "NeurIPS 2026 Evaluations & Datasets Track",
+  "track": "E&D",
+    "status": "Accepted",
+  "authors": [
+    "Maregu Assefa",
+    "Muhammad Muzammal Naseer",
+    "Divya Velayudhan",
+    "Gedamu Kumie",
+    "Naoufel Werghi"
+  ],
+  "summary": "Evaluating frozen 3D medical vision representations across acquisition geometry, modality, and anatomy.",
+  "overview": "REFORM-3D evaluates acquisition robustness, cross-modal anatomical alignment, and anatomical transfer. Its Med3DINO encoder family supports a controlled study of geometric choices in multimodal volumetric pretraining.",
+  "image": "reform3d.jpg",
+  "imageAlt": "REFORM-3D framework figure showing acquisition robustness, cross-modal alignment, and anatomical transfer probes",
+  "imageSource": "https://endarzboy.github.io/reform3d-website/assets/reform3d_arch.jpg",
+  "paper": "https://arxiv.org/pdf/2611.10062",
+  "github": "https://github.com/Endarzboy/REFORM3D",
+  "project": "https://endarzboy.github.io/reform3d-website/",
+  "source": "https://neurips.cc/virtual/2026/poster/139603",
+  "arxiv": "https://arxiv.org/abs/2611.10062",
+  "area": "medical",
+  "month": 12,
+  "featured": 1
+}

@@ -1,0 +1,30 @@
+{
+  "id": "muot3m",
+  "type": "misc",
+  "name": "MUOT_3M / MUTrack",
+  "title": "MUOT_3M: A 3 Million Frame Multimodal Underwater Benchmark and the MUTrack Tracking Method",
+  "year": 2026,
+  "venue": "arXiv",
+  "status": "Preprint",
+  "area": "underwater",
+  "authors": [
+    "Ahsan Baidar Bakht",
+    "Mohamad Alansari",
+    "Muhayy Ud Din",
+    "Muzammal Naseer",
+    "Sajid Javed",
+    "Irfan Hussain",
+    "Jiri Matas",
+    "Arif Mahmood"
+  ],
+  "summary": "A three-million-frame underwater tracking benchmark and a multimodally trained RGB tracker.",
+  "overview": "MUOT_3M provides underwater video data with RGB, estimated enhanced RGB, estimated depth, and language modalities. MUTrack uses multimodal alignment and teacher-student distillation to support underwater tracking with RGB-only inference.",
+  "image": "muot3m.png",
+  "imageAlt": "MUTrack architecture showing multimodal alignment and fusion, a SAM2 teacher, and a distilled RGB student",
+  "imageSource": "https://arxiv.org/html/2602.18006v1/Images/Tracker_Diagram.png",
+  "paper": "https://arxiv.org/abs/2602.18006",
+  "github": "https://github.com/AhsanBaidar/MUOT-3M_Dataset",
+  "dataset": "https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset",
+  "source": "https://arxiv.org/abs/2602.18006",
+  "arxiv": "https://arxiv.org/abs/2602.18006"
+}

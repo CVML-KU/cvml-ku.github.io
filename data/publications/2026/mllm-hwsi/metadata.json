@@ -1,0 +1,30 @@
+{
+  "id": "mllm-hwsi",
+  "type": "inproceedings",
+  "name": "MLLM-HWSI",
+  "title": "MLLM-HWSI: A Multimodal Large Language Model for Hierarchical Whole Slide Image Understanding",
+  "year": 2026,
+  "venue": "CVPR",
+  "venueFull": "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+  "authors": [
+    "Basit Alawode",
+    "Arif Mahmood",
+    "Muaz Khalifa Al Radi",
+    "Shahad Albastaki",
+    "Asim Khan",
+    "Muhammad Bilal",
+    "Moshira Ali Abdalla",
+    "Mohammed Bennamoun",
+    "Sajid Javed"
+  ],
+  "summary": "A multimodal language model that reasons across cellular, patch, regional, and whole-slide pathology evidence.",
+  "overview": "MLLM-HWSI aligns pathology language with visual features at four scales. Hierarchical contrastive training and cross-scale consistency support whole-slide visual question answering, classification, and report generation.",
+  "image": "mllm-hwsi.png",
+  "imageAlt": "MLLM-HWSI architecture showing hierarchical slide, region, patch, and cell features and three pretraining stages",
+  "imageSource": "https://raw.githubusercontent.com/BasitAlawode/MLLM-HWSI/main/assets/overview.png",
+  "paper": "https://openaccess.thecvf.com/content/CVPR2026/html/Alawode_MLLM-HWSI_A_Multimodal_Large_Language_Model_for_Hierarchical_Whole_Slide_CVPR_2026_paper.html",
+  "github": "https://github.com/BasitAlawode/MLLM-HWSI",
+  "source": "https://openaccess.thecvf.com/content/CVPR2026/html/Alawode_MLLM-HWSI_A_Multimodal_Large_Language_Model_for_Hierarchical_Whole_Slide_CVPR_2026_paper.html",
+  "arxiv": "https://arxiv.org/abs/2603.23067",
+  "area": "medical"
+}

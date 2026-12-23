@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <title>Publication document</title>
+  <defs>
+    <linearGradient id="paper-background" x1="18" y1="12" x2="144" y2="154" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F2FB"/>
+      <stop offset="1" stop-color="#EDF4F0"/>
+    </linearGradient>
+    <linearGradient id="paper-accent" x1="46" y1="84" x2="114" y2="119" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A090C9"/>
+      <stop offset="1" stop-color="#78A592"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="152" height="152" rx="24" fill="url(#paper-background)"/>
+  <path d="M49 24H95L119 48V128C119 133 115 137 110 137H49C44 137 40 133 40 128V33C40 28 44 24 49 24Z" fill="white" stroke="#B9B0CD" stroke-width="2"/>
+  <path d="M95 24V43C95 46 97 48 100 48H119" fill="#EEE9F7"/>
+  <path d="M95 24V43C95 46 97 48 100 48H119" stroke="#B9B0CD" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M54 59H103M54 69H95M54 121H103" stroke="#CEC7DD" stroke-width="3" stroke-linecap="round"/>
+  <rect x="54" y="83" width="49" height="25" rx="4" fill="#F4F3F8" stroke="#DDD8E7"/>
+  <path d="M60 101L70 94L80 98L96 88" stroke="url(#paper-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="70" cy="94" r="2" fill="#9885C0"/>
+  <circle cx="96" cy="88" r="2" fill="#78A592"/>
+</svg>

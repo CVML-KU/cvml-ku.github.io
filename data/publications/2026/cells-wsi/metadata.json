@@ -1,0 +1,26 @@
+{
+  "id": "cells-wsi",
+  "type": "inproceedings",
+  "name": "MRPT",
+  "title": "From Multi-resolution Cells to Gigapixel Whole Slide Images Foundation Model for Computational Pathology",
+  "year": 2026,
+  "venue": "ECCV",
+  "venueFull": "Computer Vision – ECCV 2026",
+  "authors": [
+    "Basit Alawode",
+    "Moshira Ali Abdalla",
+    "Dwarikanath Mahapatra",
+    "Muhammad Muzammal Naseer",
+    "Sajid Javed"
+  ],
+  "summary": "A pathology foundation model that combines multiple resolutions from cells through gigapixel whole-slide images.",
+  "overview": "MRPT learns hierarchical whole-slide representations with multi-resolution self-supervision and consecutive cross-resolution attention. MRPT-LLaVA extends these features to pathology visual question answering.",
+  "image": "cells-wsi.png",
+  "imageAlt": "Published MRPT architecture showing multi-resolution cell, patch, region, and slide pretraining",
+  "imageSource": "https://arxiv.org/html/2608.03508v2/figures/simplifiedMrHIPT_Final_23_10_2.png",
+  "paper": "https://link.springer.com/chapter/10.1007/978-3-032-36969-7_9",
+  "source": "https://link.springer.com/chapter/10.1007/978-3-032-36969-7_9",
+  "doi": "10.1007/978-3-032-36969-7_9",
+  "arxiv": "https://arxiv.org/abs/2608.03508",
+  "area": "medical"
+}

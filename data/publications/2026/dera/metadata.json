@@ -1,0 +1,28 @@
+{
+  "id": "dera",
+  "type": "misc",
+  "name": "DERA",
+  "title": "DERA: Detached Edge-Residual Adaptation for Prohibited Item Detection",
+  "year": 2026,
+  "venue": "arXiv",
+  "status": "Preprint",
+  "area": "security",
+  "authors": [
+    "Yonathan Michael",
+    "Mohamad Alansari",
+    "Mohammed Bennamoun",
+    "Dwarikanath Mahapatra",
+    "Andreas Henschel",
+    "Naoufel Werghi"
+  ],
+  "summary": "Object-specific boundary guidance for detecting prohibited items in cluttered X-ray imagery.",
+  "overview": "DERA combines hierarchical visual features with an edge pyramid and a detached boundary prior. Residual adaptation guides localization while limiting changes to the foundation detector. The authors evaluate detection on PIDray, CLCXray, and STCray.",
+  "image": "dera.webp",
+  "imageAlt": "DERA research figure comparing baseline and edge-guided detections in X-ray baggage scans",
+  "imageSource": "https://yonathan-kiflom.github.io/DERA/page/assets/fig1-motivation.webp",
+  "paper": "https://arxiv.org/abs/2609.12411",
+  "github": "https://github.com/yonathan-kiflom/DERA",
+  "project": "https://yonathan-kiflom.github.io/DERA/page/",
+  "source": "https://arxiv.org/abs/2609.12411",
+  "arxiv": "https://arxiv.org/abs/2609.12411"
+}
