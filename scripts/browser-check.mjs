@@ -317,11 +317,6 @@ try{
   await staticPage.setViewportSize({width:390,height:844});
   assert(await staticPage.locator('#main-nav').isVisible(),'Mobile navigation needs a no-JavaScript fallback');
   assert(await staticPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  const wireframe=await context.newPage();
-  await wireframe.setViewportSize({width:1100,height:1000});
-  const wireframeSvg=await readFile(resolve(import.meta.dirname,'../docs/wireframe.svg'),'utf8');
-  await wireframe.setContent('<!doctype html><html lang="en"><head><style>body{margin:0}</style></head><body>'+wireframeSvg+'</body></html>');
-  await wireframe.screenshot({path:resolve(directory,'wireframe.png'),fullPage:true});
   assert.deepEqual(errors,[],'JavaScript or console errors');
   assert.deepEqual(failures,[],'Failed HTTP requests');
   const report={passed:true,responsiveLayouts:layouts,widths,projectLinks:papers.filter((paper)=>paper.project).length,publications:papers.length,profiles:people.length,checks:['responsive headline','featured figure sources, labels and paper links','keyboard navigation to the paper without JavaScript','research controls and static fallback','only supplied profile details','canonical profile names and supplied roles','one card per publication','document thumbnails open the original paper','one unified team grid','compact alumni section','compact thumbnails beside publication details','six selected papers and chronological single-column archive','expandable BibTeX, clipboard and citation download','responsive publication columns','uniform author styling','all images decoded','font loaded','skip link','mobile navigation and Escape','all papers visible with year separators and no public filters','old filter URLs show all papers','research-to-publications navigation','figure dialog and focus restoration','only existing project links','titles open existing project or paper','survey lists only the Paper resource','automatic survey page no longer served','automatic non-interactive page-wide background','background persists beyond About','no play or pause controls','device reduced motion','static content without JavaScript','nested repository-path assets and navigation'],browserErrors:errors,httpFailures:failures};
