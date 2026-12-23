@@ -77,7 +77,7 @@ function render(body,title,description,archive=false) {
   return fill(shell,{background,body,title:escape(title),description:escape(description),base,home:homeUrl,navigation,...lab,logo:escape(site.logo)});
 }
 function peopleCards(people) {
-  const roleOrder = ['Principal Investigator','Postdoctoral Researcher','PhD Student',"Master's Student",'Research Associate'];
+  const roleOrder = ['Principal Investigator','Faculty Member','Postdoctoral Researcher','PhD Student',"Master's Student",'Research Associate'];
   const rank = (person) => roleOrder.indexOf(person.role) < 0 ? roleOrder.length : roleOrder.indexOf(person.role);
   return [...people].sort((a,b)=>rank(a)-rank(b)).map((person)=>{
     const initials = person.name.split(/\s+/).map((part)=>part[0]).slice(0,2).join('');

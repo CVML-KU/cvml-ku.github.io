@@ -48,12 +48,13 @@ try{
     const profile=page.locator('[data-person="'+person.id+'"]');
     assert.equal(await profile.getByRole('heading').textContent(),person.name);
     assert.equal(await profile.locator('.person-role').textContent(),person.role);
-    assert.equal(await profile.getByRole('link').count(),person.links.length,'Unexpected profile links for '+person.id);
+    const urls=await profile.getByRole('link').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
+    assert.deepEqual(urls,person.links.map(link=>link.url),'Unexpected profile links for '+person.id);
     assert.equal(await profile.locator('.portrait img').count(),person.image ? 1 : 0,'Unexpected profile photo for '+person.id);
     assert.equal(await profile.locator('.person-affiliation').count(),0,'Profile cards should omit repeated institutional affiliations');
   }
   const profileRoles=await page.locator('#people .person-role').allTextContents();
-  const roles=['Principal Investigator','Postdoctoral Researcher','PhD Student',"Master's Student",'Research Associate'];
+  const roles=['Principal Investigator','Faculty Member','Postdoctoral Researcher','PhD Student',"Master's Student",'Research Associate'];
   assert.deepEqual(profileRoles,roles.flatMap(role=>people.filter(person=>person.role===role).map(()=>role)),'Team profiles should follow the requested role order');
   const vision=page.getByRole('group',{name:'Figures from our publications',exact:true});
   assert.equal(await vision.getByRole('link').count(),featuredFigures.length);

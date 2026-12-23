@@ -23,6 +23,34 @@
     "source": "https://github.com/CVML-KU"
   },
   {
+    "id": "hasan-al-marzouqi",
+    "name": "Hasan Al Marzouqi",
+    "role": "Faculty Member",
+    "affiliation": "Associate Professor, Khalifa University",
+    "image": null,
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?hl=en&user=ZJeRu-sAAAAJ&view_op=list_works&sortby=pubdate"
+      }
+    ],
+    "source": "Lab-supplied roster"
+  },
+  {
+    "id": "dwarikanath-mahapatra",
+    "name": "Dwarikanath Mahapatra",
+    "role": "Faculty Member",
+    "affiliation": "Assistant Professor, Khalifa University",
+    "image": null,
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=j5K7HPoAAAAJ&hl=en&oi=ao"
+      }
+    ],
+    "source": "Lab-supplied roster"
+  },
+  {
     "id": "yonathan-michael",
     "name": "Yonathan Michael",
     "role": "PhD Student",
@@ -56,8 +84,13 @@
     "role": "PhD Student",
     "affiliation": "CVMI-KU, Khalifa University",
     "image": null,
-    "links": [],
-    "source": "User-supplied Document.docx"
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=dVtaIkAAAAAJ&hl=en"
+      }
+    ],
+    "source": "User-supplied Document.docx and lab roster update"
   },
   {
     "id": "maregu-assefa",
@@ -79,8 +112,13 @@
     "role": "Postdoctoral Researcher",
     "affiliation": "CVMI-KU, Khalifa University",
     "image": null,
-    "links": [],
-    "source": "User-supplied Document.docx"
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=-ouVDccAAAAJ&hl=en&oi=ao"
+      }
+    ],
+    "source": "User-supplied Document.docx and lab roster update"
   },
   {
     "id": "moshira-abdalla",
@@ -130,13 +168,36 @@
     "source": "User-supplied Document.docx"
   },
   {
-    "id": "sicheng-zhang",
-    "name": "Sicheng Zhang",
+    "id": "shijie-zeng",
+    "name": "Shijie Zeng",
     "role": "PhD Student",
     "affiliation": "CVMI-KU, Khalifa University",
     "image": null,
     "links": [],
-    "source": "User-supplied Document.docx"
+    "source": "Lab-supplied roster"
+  },
+  {
+    "id": "yukun-wen",
+    "name": "Yukun Wen",
+    "role": "PhD Student",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [],
+    "source": "Lab-supplied roster"
+  },
+  {
+    "id": "fangzhou-yi",
+    "name": "Fangzhou Yi",
+    "role": "PhD Student",
+    "affiliation": "CVMI-KU, Khalifa University",
+    "image": null,
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=aaDXiIkAAAAJ&hl=en&oi=ao"
+      }
+    ],
+    "source": "Lab-supplied roster"
   },
   {
     "id": "hardik-sharma",
