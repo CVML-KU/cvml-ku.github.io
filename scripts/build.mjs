@@ -76,22 +76,30 @@ function render(body,title,description,archive=false) {
     }).join('');
   return fill(shell,{background,body,title:escape(title),description:escape(description),base,home:homeUrl,navigation,...lab,logo:escape(site.logo)});
 }
+function profileIcon(label) {
+  return icon(label==='Google Scholar' ? 'scholar' : label==='GitHub' ? 'github' : 'globe');
+}
 function peopleCards(people) {
   const roleOrder = ['Principal Investigator','Faculty Member','Postdoctoral Researcher','PhD Student',"Master's Student",'Research Associate'];
   const rank = (person) => roleOrder.indexOf(person.role) < 0 ? roleOrder.length : roleOrder.indexOf(person.role);
   return [...people].sort((a,b)=>rank(a)-rank(b)).map((person)=>{
     const initials = person.name.split(/\s+/).map((part)=>part[0]).slice(0,2).join('');
     const image = person.image ? '<img src="assets/previews/' + escape(person.image) + '.webp" alt="' + escape(person.name) + '" width="88" height="88" loading="lazy">' : '<span class="initials" aria-hidden="true">' + escape(initials) + '</span>';
-    const links = person.links.length ? '<div class="person-links">' + person.links.map((link)=>external(link.url,icon(link.label==='Google Scholar' ? 'scholar' : link.label==='GitHub' ? 'github' : 'globe') + escape(link.label))).join('') + '</div>' : '';
+    const links = person.links.length ? '<div class="person-links">' + person.links.map((link)=>external(link.url,profileIcon(link.label) + escape(link.label))).join('') + '</div>' : '';
     return '<article class="person-card" data-person="' + escape(person.id) + '"><div class="portrait">' + image + '</div><h3>' + escape(person.name) + '</h3><p class="person-role">' + escape(person.role) + '</p>' + links + '</article>';
   }).join('');
 }
 function alumniList(alumni) {
   if (!alumni.length) return '';
   const entries = alumni.map((person)=>{
-    const affiliation = person.affiliation ? '<span class="alumni-affiliation"><span aria-hidden="true">→ </span><span class="sr-only">Now at </span>' + escape(person.affiliation) + '</span>' : '';
-    const label = '<span class="alumni-name">' + escape(person.name) + '</span>' + affiliation;
-    return '<li data-alumnus="' + escape(person.id) + '">' + (person.url ? external(person.url,label,'alumni-chip') : '<span class="alumni-chip">' + label + '</span>') + '</li>';
+    const label = '<span class="alumni-name">' + escape(person.name) + '</span>';
+    const name = person.url ? external(person.url,label) : label;
+    const affiliation = person.affiliation ? '<span class="alumni-affiliation"><span aria-hidden="true">→ </span><span class="sr-only">Now at </span><span class="alumni-workplace">' + escape(person.affiliation) + '</span></span>' : '';
+    const links = (person.links || []).map(link=>external(link.url,
+      profileIcon(link.label)+'<span class="sr-only">'+escape(person.name+' on '+link.label)+'</span>'
+    )).join('');
+    return '<li class="alumni-chip" data-alumnus="' + escape(person.id) + '"><span class="alumni-entry">' + name + affiliation + '</span>' +
+      (links ? '<span class="alumni-links">'+links+'</span>' : '') + '</li>';
   }).join('');
   return `<section id="alumni" class="alumni-section" aria-labelledby="alumni-heading">
     <h3 id="alumni-heading">Alumni</h3>

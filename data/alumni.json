@@ -1,1 +1,87 @@
-[]
+[
+  {
+    "id": "taimur-hassan",
+    "name": "Taimur Hassan",
+    "affiliation": "Aston University",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=11mwy0YAAAAJ&hl=en"
+      }
+    ]
+  },
+  {
+    "id": "iyyakutti-ganapathi",
+    "name": "Iyyakutti Iyappan Ganapathi",
+    "affiliation": "Reneco, UAE",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=TMpGqLEAAAAJ"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/iyyakuttiiyappan"
+      }
+    ]
+  },
+  {
+    "id": "ali-alsalama",
+    "name": "Ali Alsalama",
+    "affiliation": "Macquarie University, Sydney",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=92cxUJYAAAAJ&hl=en&oi=ao"
+      }
+    ]
+  },
+  {
+    "id": "moshira-abdalla",
+    "name": "Moshira Abdalla",
+    "affiliation": "HCT, UAE",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?hl=en&user=CxSXAvYAAAAJ"
+      }
+    ]
+  },
+  {
+    "id": "youssef-sherif-ibrahim",
+    "name": "Youssef Sherif Ibrahim",
+    "affiliation": "HCT, UAE"
+  },
+  {
+    "id": "shibani-koya",
+    "name": "Shibani Koya",
+    "affiliation": "HCT, UAE"
+  },
+  {
+    "id": "mohammad-alshurbaji",
+    "name": "Mohammad Alshurbaji",
+    "affiliation": "Khalifa University",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?user=10xh-QcAAAAJ&hl=en"
+      }
+    ]
+  },
+  {
+    "id": "hardik-sharma",
+    "name": "Hardik Sharma",
+    "affiliation": "Khalifa University"
+  },
+  {
+    "id": "abdelfatah-ahmed",
+    "name": "Abdelfatah Ahmed",
+    "affiliation": "University of Sharjah",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/citations?hl=en&user=2tHwtZwAAAAJ&view_op=list_works&sortby=pubdate"
+      }
+    ]
+  }
+]

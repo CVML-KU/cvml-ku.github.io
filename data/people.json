@@ -121,53 +121,6 @@
     "source": "User-supplied Document.docx and lab roster update"
   },
   {
-    "id": "moshira-abdalla",
-    "name": "Moshira Abdalla",
-    "role": "PhD Student",
-    "affiliation": "CVMI-KU, Khalifa University",
-    "image": null,
-    "links": [
-      {
-        "label": "Google Scholar",
-        "url": "https://scholar.google.com/citations?hl=en&user=CxSXAvYAAAAJ"
-      }
-    ],
-    "source": "User-supplied Document.docx"
-  },
-  {
-    "id": "mohammad-alshurbaji",
-    "name": "Mohammad Alshurbaji",
-    "role": "PhD Student",
-    "affiliation": "CVMI-KU, Khalifa University",
-    "image": "mohammad-alshurbaji.jpg",
-    "links": [
-      {
-        "label": "Google Scholar",
-        "url": "https://scholar.google.com/citations?user=10xh-QcAAAAJ&hl=en"
-      }
-    ],
-    "source": "User-supplied Document.docx",
-    "imageSource": "User-supplied Alsharbaji.jpg"
-  },
-  {
-    "id": "iyyakutti-ganapathi",
-    "name": "Iyyakutti Iyappan Ganapathi",
-    "role": "Postdoctoral Researcher",
-    "affiliation": "CVMI-KU, Khalifa University",
-    "image": null,
-    "links": [
-      {
-        "label": "Google Scholar",
-        "url": "https://scholar.google.com/citations?user=TMpGqLEAAAAJ"
-      },
-      {
-        "label": "GitHub",
-        "url": "https://github.com/iyyakuttiiyappan"
-      }
-    ],
-    "source": "User-supplied Document.docx"
-  },
-  {
     "id": "shijie-zeng",
     "name": "Shijie Zeng",
     "role": "PhD Student",
@@ -198,14 +151,5 @@
       }
     ],
     "source": "Lab-supplied roster"
-  },
-  {
-    "id": "hardik-sharma",
-    "name": "Hardik Sharma",
-    "role": "Master's Student",
-    "affiliation": "CVMI-KU, Khalifa University",
-    "image": null,
-    "links": [],
-    "source": "User-supplied Document.docx"
   }
 ]

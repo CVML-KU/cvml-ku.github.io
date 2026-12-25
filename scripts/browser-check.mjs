@@ -83,6 +83,13 @@ try{
   assert.equal(await page.locator('#alumni').count(),alumni.length ? 1 : 0,'Hide the alumni section when the list is empty');
   if(alumni.length)assert(await page.locator('#alumni').getByRole('heading',{name:'Alumni',exact:true}).isVisible());
   assert.equal(await page.locator('[data-alumnus]').count(),alumni.length);
+  for(const person of alumni){
+    const entry=page.locator('#alumni [data-alumnus="'+person.id+'"]');
+    assert.equal(await entry.locator('.alumni-name').innerText(),person.name);
+    if(person.affiliation)assert.equal(await entry.locator('.alumni-workplace').innerText(),person.affiliation);
+    const urls=await entry.getByRole('link').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
+    assert.deepEqual(urls,[person.url,...(person.links || []).map(link=>link.url)].filter(Boolean),'Unexpected alumni links for '+person.id);
+  }
   const expectedFields=[
     ['xray-ct-security','Automated Threat Detection in X-ray and CT Imagery for Advanced Border and Access Security','xray'],
     ['digital-pathology','Computer Vision for Digital Pathology','analyze'],
@@ -129,6 +136,26 @@ try{
   assert.notEqual(await crystal.evaluate((node)=>getComputedStyle(node).transform),before,'Background animation did not start automatically');
   await page.locator('#people').scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>document.querySelector('.vision-visual').classList.contains('is-resting'));
+  const profile=page.locator('.person-card').first();
+  const portrait=profile.locator('.portrait');
+  const restingPortrait=await portrait.boundingBox();
+  await profile.hover({position:{x:24,y:34}});
+  const glowX=await profile.evaluate(el=>el.style.getPropertyValue('--glow-x'));
+  await profile.hover({position:{x:94,y:92}});
+  assert.notEqual(await profile.evaluate(el=>el.style.getPropertyValue('--glow-x')),glowX,'Profile light should follow the pointer');
+  await profile.evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)));
+  const raisedPortrait=await portrait.boundingBox();
+  assert(raisedPortrait.width>restingPortrait.width && raisedPortrait.y<restingPortrait.y,'Profile portrait should lift and enlarge');
+  assert(Math.abs(raisedPortrait.width-raisedPortrait.height)<1,'Portrait should stay circular');
+  const arrow=page.locator('.alumni-affiliation [aria-hidden]').first();
+  if(await arrow.count()){
+    const entry=page.locator('.alumni-chip').filter({has:page.locator('.alumni-affiliation')}).first();
+    const restingArrow=await arrow.boundingBox();
+    await entry.hover();
+    await entry.evaluate(el=>Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished)));
+    assert((await arrow.boundingBox()).x>restingArrow.x,'Alumni arrow should move toward the workplace');
+  }
+  await page.mouse.move(20,100);
   assert.equal(await scan.evaluate((node)=>getComputedStyle(node).animationPlayState),'paused','Hero animation should rest when offscreen');
   const bounds=await background.boundingBox();
   assert(Math.abs(bounds.y)<1,'Background moved away when scrolling beyond About');
@@ -298,6 +325,12 @@ try{
     const top=(await target.boundingBox()).y;
     assert(top>=(await stillPage.locator('.site-header').boundingBox()).height && top<stillPage.viewportSize().height,'Paper obscured after following '+fragment);
     await stillPage.goto(hosted.url);
+  }
+  for(const selector of ['.person-card','.alumni-chip']){
+    const item=stillPage.locator(selector).first();
+    if(!await item.count())continue;
+    await item.hover();
+    assert(await item.evaluate(el=>getComputedStyle(el).transform==='none' && !el.style.getPropertyValue('--glow-x')),'Profiles should stay still with reduced motion');
   }
   await stillPage.emulateMedia({reducedMotion:'no-preference'});
   assert.equal(await stillPage.locator('.ambient-crystal').first().evaluate((node)=>getComputedStyle(node).animationName),'ambient-drift','Background did not follow the device motion setting');

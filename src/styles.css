@@ -71,7 +71,7 @@ p { color: var(--body); text-wrap: pretty }
   min-height: 2.25rem;
 }
 a.text-link:hover, .area-action:hover, .pub-links a:hover, .person-links a:hover,
-.resource-card:hover .text-link, .footer a:not(.footer-brand):hover, a.alumni-chip:hover {
+.resource-card:hover .text-link, .footer a:not(.footer-brand):hover, .alumni-entry a:hover {
   color: var(--active);
   text-decoration: underline;
   text-underline-offset: .3em;
@@ -294,32 +294,99 @@ a.text-link:hover, .area-action:hover, .pub-links a:hover, .person-links a:hover
 /* Team */
 .people-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 1rem; margin-top: 2.5rem }
 .person-card {
+  position: relative; isolation: isolate;
   display: flex; flex-direction: column; align-items: center;
   min-width: 0; text-align: center; padding: 1.35rem .6rem .95rem;
   border: 1px solid #e0e7f5; background: #ffffffeb; border-radius: .85rem;
 }
 .portrait {
   width: 5.5rem; max-width: 85%; aspect-ratio: 1;
-  display: grid; place-items: center; margin-bottom: 1rem;
-  background: #eaf0fe; color: #3351b4; border-radius: 50%; overflow: hidden;
+  position: relative; display: grid; place-items: center; margin-bottom: 1rem;
+  background: #eaf0fe; color: #3351b4; border-radius: 50%;
 }
 .person-card:nth-child(3n) .portrait { background: #e4f4f4; color: var(--teal) }
 .person-card:nth-child(3n+1) .portrait { background: #eeebfc; color: #6144aa }
-.portrait img { border-radius: 50%; border: 1px solid #dce5f7; width: 100%; height: 100%; object-fit: cover; object-position: center 22%; min-height: 0 }
+.portrait img { position: absolute; inset: 0; border-radius: 50%; border: 1px solid #dce5f7; width: 100%; height: 100%; object-fit: cover; object-position: center 22% }
 .initials { font: 500 1.875rem/1 var(--display); padding-top: .15em }
 .person-card h3 { font-size: 1rem; letter-spacing: -.025em; line-height: 1.32; overflow-wrap: anywhere }
 .person-role { font-size: .84rem; margin-top: .4rem; line-height: 1.48; text-wrap: balance }
 .person-links { display: flex; flex-direction: column; align-items: center; margin-top: .38rem }
 .person-links a { min-height: 1.95rem }
-.alumni-section { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1rem 1.75rem; margin-top: 2.2rem }
-.alumni-heading { font-size: 1.2rem }
-.alumni-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .625rem }
+.alumni-section { margin-top: 2.2rem }
+.alumni-list { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .625rem }
 .alumni-chip {
-  display: inline-flex; flex-wrap: wrap; gap: .5rem; padding: .5rem 1rem;
-  border-radius: 2rem; border: 1px solid var(--line); background: white; font-size: .875rem;
+  display: flex; align-items: center; gap: .5rem; padding: .375rem 1rem; min-height: 2.75rem;
+  border-radius: 1.4rem; border: 1px solid var(--line); background: white; font-size: .875rem;
 }
-.alumni-name { font-weight: 550 }
+.alumni-entry { display: flex; flex-wrap: wrap; gap: .125rem .5rem; overflow-wrap: anywhere }
+.alumni-name { font-weight: 600 }
 .alumni-affiliation { color: var(--body) }
+.alumni-affiliation [aria-hidden] { display: inline-block; margin-right: .35rem }
+.alumni-links { display: flex; margin-right: -.375rem }
+.alumni-links a { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; color: var(--blue) }
+.alumni-links a:hover { color: var(--active); background: var(--wash) }
+.alumni-links .icon { width: 1rem; height: 1rem }
+
+/* Team feedback stays behind the content so links keep their own hit areas. */
+.person-card, .alumni-chip {
+  transition: transform .28s ease-out, box-shadow .28s ease-out, border-color .25s, background-color .25s;
+}
+.portrait, .alumni-affiliation [aria-hidden], .alumni-links .icon {
+  transition: transform .28s ease-out, box-shadow .28s ease-out, color .25s;
+}
+.portrait::before {
+  content: ""; position: absolute; inset: -.32rem; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(125deg, #36b9bb, #607dfa 52%, #aa83ed);
+  mask: radial-gradient(closest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  opacity: 0; transition: opacity .28s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .person-card:is(:hover, :focus-within) {
+    border-color: #acbcf3; background-color: white;
+    box-shadow: 0 12px 26px -10px #324db936, 0 3px 7px #334bd609;
+  }
+  .person-card:is(:hover, :focus-within) .portrait { box-shadow: 0 0 0 4px white, 0 2px 20px 4px #6e76ed36 }
+  .person-card:is(:hover, :focus-within) .portrait::before { opacity: 1 }
+  .person-card:is(:hover, :focus-within) .person-links a { color: var(--active) }
+  .alumni-chip:is(:hover, :focus-within) {
+    border-color: #b7bff5; background-color: #eeefff;
+    box-shadow: 0 5px 12px -5px #334bd638;
+  }
+  .alumni-chip:is(:hover, :focus-within) .alumni-affiliation [aria-hidden] { color: var(--blue) }
+  .alumni-chip:is(:hover, :focus-within) .alumni-links a { color: var(--active); background: #ffffffab }
+  .alumni-chip .alumni-links a:hover { color: white; background: var(--blue) }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .person-card::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: radial-gradient(9rem circle at var(--glow-x, 50%) var(--glow-y, 35%), #7181ff29, transparent);
+    opacity: 0; transition: opacity .25s ease-out;
+  }
+  .person-card:hover::before { opacity: 1 }
+  .person-card:is(:hover, :focus-within) { transform: translateY(-5px) }
+  .person-card:is(:hover, :focus-within) .portrait { transform: scale(1.06) }
+  .alumni-chip:is(:hover, :focus-within) { position: relative; isolation: isolate; transform: translateY(-2px) }
+  .alumni-chip:is(:hover, :focus-within)::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+    background: linear-gradient(105deg, transparent, #4855b409 24%, #4855b425 50%, #4855b409 76%, transparent)
+                no-repeat 180% 50% / 44% 100%;
+    animation: alumni-sweep .85s cubic-bezier(.32,.24,.45,.86);
+  }
+  @keyframes alumni-sweep {
+    from { background-position-x: -80% }
+  }
+  .alumni-chip:is(:hover, :focus-within) .alumni-affiliation [aria-hidden] { transform: translateX(3px) }
+  .alumni-chip:is(:hover, :focus-within) .icon { transform: scale(1.12) }
+  /* Keep the original bottom edge hoverable as the profile lifts. */
+  .person-card:hover::after, .alumni-chip:hover::after {
+    content: ""; position: absolute; inset: 100% 0 auto; height: 6px;
+  }
+  .alumni-chip:hover::after { height: 3px }
+}
+@media (hover: none), (pointer: coarse) {
+  .person-card:active, .alumni-chip:active { background-color: #eeefff; border-color: #acbcf3; transition-duration: .08s }
+  .person-card:active .portrait::before { opacity: 1; transition-duration: .08s }
+}
 
 /* Research demos, contact and footer */
 .resource-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.4rem }
@@ -461,7 +528,8 @@ body.dialog-open { overflow: hidden }
   .person-card { padding: 1.1rem .4rem .75rem }
   .person-card h3 { font-size: .96rem }
   .person-links a { min-height: 2.1rem }
-  .alumni-section { gap: .8rem 1rem }
+  .alumni-chip { width: 100%; justify-content: space-between; border-radius: .85rem; padding-block: .6rem }
+  .alumni-links a { width: 2.125rem; height: 2.125rem }
   .footer-brand { align-items: flex-start }
   .footer-brand img { width: 3rem }
   .footer-links { gap: 1.1rem }

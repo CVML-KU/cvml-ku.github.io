@@ -59,6 +59,10 @@ for(const person of alumni){
   if(person.placeholder!==undefined)assert.equal(typeof person.placeholder,'boolean','Invalid alumni placeholder flag');
   assert(person.placeholder || !people.some((member)=>member.id===person.id),'Alumnus also appears in the current team');
   if(person.url)assert.equal(new URL(person.url).protocol,'https:','Invalid alumni profile URL');
+  for(const link of person.links || []){
+    assert(link.label,'Missing alumni link label for '+person.id);
+    assert.equal(new URL(link.url).protocol,'https:','Invalid alumni link for '+person.id);
+  }
 }
 async function htmlFiles(directory){
   const result=[];

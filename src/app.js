@@ -137,10 +137,19 @@ if (background) {
   updateVisibility();
 }
 
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+for (const card of document.querySelectorAll('.person-card')) {
+  card.addEventListener('pointermove',(event)=>{
+    if (reducedMotion.matches || !finePointer.matches || event.pointerType==='touch') return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--glow-x',Math.round(event.clientX-bounds.left)+'px');
+    card.style.setProperty('--glow-y',Math.round(event.clientY-bounds.top)+'px');
+  });
+}
+
 const vision = document.querySelector('.vision-visual');
 if (vision) {
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   let inView = true;
   const resetTilt = () => {
     vision.style.removeProperty('--vision-tilt-x');
