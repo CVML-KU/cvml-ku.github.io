@@ -67,7 +67,7 @@ const lab = {
 };
 function render(body,title,description,archive=false) {
   const base = '';
-  const homeUrl = base + 'index.html';
+  const homeUrl = base + './';
   const navigation = [['about','About'],['research','Research'],['publications','Publications'],['people','People'],['resources','Resources'],['contact','Contact']]
     .map(([id,label])=>{
       const publications=id==='publications';

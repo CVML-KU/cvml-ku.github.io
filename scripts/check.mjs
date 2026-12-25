@@ -87,7 +87,8 @@ for(const path of pages){
     if(/^(https?:|mailto:|data:)/.test(value))continue;
     const [pathname,hash]=value.split('#');
     assert(!pathname.startsWith('/'),'Root-relative path breaks project-site hosting: '+value);
-    const target=pathname ? resolve(dirname(path),pathname.split('?')[0]) : path;
+    const file=pathname.split('?')[0];
+    const target=file ? resolve(dirname(path),file.endsWith('/') ? file+'index.html' : file) : path;
     assert(target.startsWith(output+sep),'Asset outside output');
     await stat(target).catch(()=>{throw new Error('Broken local reference: '+value+' in '+path);});
     if(hash && target.endsWith('.html')){

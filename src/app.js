@@ -25,43 +25,150 @@ header?.addEventListener('focusout',(event)=>{
   if (event.relatedTarget && !header.contains(event.relatedTarget)) closeMenu();
 });
 matchMedia('(min-width:861px)').addEventListener('change',closeMenu);
-// Keep incoming links to papers that have moved off the homepage working.
-function followPaperLink(){
-  if(location.hash.startsWith('#paper-') && document.querySelector('.hero') && !document.getElementById(location.hash.slice(1))){
-    location.replace('publications.html'+location.hash);
+const main = document.getElementById('main');
+const sections = [...document.querySelectorAll('main>section[id]')];
+const archiveOpen = () => main.firstElementChild?.classList.contains('archive');
+
+// The archive stays available as a standalone page for shared links and no-JS visits.
+if (sections.length) {
+  const home = document.createDocumentFragment();
+  const archiveUrl = nav.querySelector('[data-section="publications"]').href;
+  let archive;
+  let pending;
+
+  function scrollToSection(target,behavior='auto') {
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior});
   }
-}
-followPaperLink();
-addEventListener('hashchange',followPaperLink);
-for(const button of document.querySelectorAll('[data-copy]')){
-  if(!navigator.clipboard)continue;
-  button.hidden=false;
-  button.addEventListener('click',async()=>{
-    const code=button.closest('.bib-body').querySelector('code');
-    try{
-      await navigator.clipboard.writeText(code.textContent);
-      button.textContent='Copied';
-    }catch{
-      const range=document.createRange();
-      range.selectNodeContents(code);
-      const selection=getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      button.textContent='Selected for copying';
+  function showHome(push=false) {
+    pending?.abort();
+    if (!archiveOpen()) return;
+    if (push) history.pushState({view:'home'},'','./'+location.search);
+    main.replaceChildren(home);
+    updateNavigation();
+  }
+  async function showArchive(restore=false) {
+    if (archiveOpen()) {
+      if (!restore) scrollToSection(main);
+      return;
     }
-    setTimeout(()=>button.textContent='Copy BibTeX',2200);
+    if (pending) return;
+    const restoringPage = restore && !archive;
+    if (!archive) {
+      const request = new AbortController();
+      pending = request;
+      if (restoringPage) main.style.visibility = 'hidden';
+      main.setAttribute('aria-busy','true');
+      try {
+        const response = await fetch(archiveUrl,{signal:request.signal});
+        if (!response.ok) throw new Error('Archive unavailable');
+        const doc = new DOMParser().parseFromString(await response.text(),'text/html');
+        if (request.signal.aborted) return;
+        archive = doc.querySelector('main > .archive');
+        if (!archive) throw new Error('Missing publication archive');
+        enableCitations(archive);
+      } catch {
+        if (!request.signal.aborted) location.assign(archiveUrl);
+        return;
+      } finally {
+        pending = null;
+        main.removeAttribute('aria-busy');
+        main.style.removeProperty('visibility');
+      }
+    }
+    if (!restore) history.pushState({view:'publications'},'','./'+location.search);
+    home.append(...main.childNodes);
+    main.append(archive);
+    if (restoringPage) scrollTo({top:history.state?.scrollY ?? 0,behavior:'instant'});
+    else if (!restore) scrollToSection(main,'instant');
+    updateNavigation();
+  }
+  function selectHomeSection(id,behavior) {
+    const target = home.getElementById(id) || document.getElementById(id);
+    if (!target?.matches('body, main, section')) return false;
+    if (archiveOpen() && target!==main && id!=='top') {
+      showHome(true);
+      behavior = 'instant';
+    }
+    scrollToSection(target,behavior);
+    return true;
+  }
+  function openHomeLink() {
+    if (location.hash.startsWith('#paper-')) {
+      if (!document.getElementById(location.hash.slice(1))) location.replace(archiveUrl+location.hash);
+      return;
+    }
+    const section = location.hash && selectHomeSection(location.hash.slice(1),'instant');
+    if (section || location.pathname.endsWith('/index.html')) {
+      history.replaceState(history.state,'','./'+location.search+(section ? '' : location.hash));
+    }
+  }
+  addEventListener('popstate',()=>{
+    closeMenu();
+    if (history.state?.view==='publications') showArchive(true);
+    else showHome();
+  });
+  // After a reload the browser may restore scrolling before the long archive arrives.
+  addEventListener('scrollend',()=>{
+    if (archiveOpen() && history.state?.view==='publications') {
+      history.replaceState({...history.state,scrollY},'');
+    }
+  });
+  if (history.state?.view==='publications') showArchive(true);
+  addEventListener('load',openHomeLink,{once:true});
+  addEventListener('hashchange',openHomeLink);
+  document.addEventListener('click',event=>{
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a');
+    if (!link || link.target || link.hasAttribute('download')) return;
+    if (link.href===archiveUrl) {
+      event.preventDefault();
+      closeMenu();
+      showArchive();
+      return;
+    }
+    if (!link.matches('.brand, .footer-brand, [href^="#"]')) return;
+    pending?.abort();
+    if (!selectHomeSection(link.hash.slice(1) || 'about','auto')) return;
+    event.preventDefault();
+    closeMenu();
+    if (location.hash || location.pathname.endsWith('/index.html')) history.replaceState(history.state,'','./'+location.search);
   });
 }
-const sections = [...document.querySelectorAll('main>section[id]')];
+
+function enableCitations(container){
+  if (!navigator.clipboard) return;
+  for (const button of container.querySelectorAll('[data-copy]')) button.hidden=false;
+}
+enableCitations(main);
+main.addEventListener('click',async event=>{
+  const button=event.target.closest('[data-copy]');
+  if (!button) return;
+  const code=button.closest('.bib-body').querySelector('code');
+  try{
+    await navigator.clipboard.writeText(code.textContent);
+    button.textContent='Copied';
+  }catch{
+    const range=document.createRange();
+    range.selectNodeContents(code);
+    const selection=getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    button.textContent='Selected for copying';
+  }
+  setTimeout(()=>button.textContent='Copy BibTeX',2200);
+});
 let scrollFrame = 0;
 function updateNavigation() {
   scrollFrame = 0;
   header?.classList.toggle('scrolled',scrollY>10);
   if (!sections.length) return;
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = atEnd ? sections.at(-1) : sections.filter((section)=>section.getBoundingClientRect().top<=125).at(-1) || sections[0];
+  const current = archiveOpen() ? main.firstElementChild :
+    atEnd ? sections.at(-1) : sections.filter((section)=>section.getBoundingClientRect().top<=125).at(-1) || sections[0];
   for (const link of nav.querySelectorAll('a')) {
-    if (link.dataset.section===current.id) link.setAttribute('aria-current','location');
+    if (link.dataset.section===current.id) link.setAttribute('aria-current',archiveOpen() ? 'page' : 'location');
     else link.removeAttribute('aria-current');
   }
 }
@@ -81,7 +188,7 @@ function showField(selected) {
     button.setAttribute('aria-expanded',String(active));
     if (active && !compactFields.matches) button.setAttribute('aria-disabled','true');
     else button.removeAttribute('aria-disabled');
-    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    button.getRootNode().getElementById(button.getAttribute('aria-controls')).hidden = !active;
   }
 }
 for (const [index,button] of fieldButtons.entries()) {
@@ -110,18 +217,17 @@ compactFields.addEventListener('change',()=>{
 
 const dialog = document.querySelector('.figure-dialog');
 if (typeof dialog?.showModal === 'function') {
-  for (const link of document.querySelectorAll('[data-figure]')) {
-    link.addEventListener('click',(event)=>{
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const image = dialog.querySelector('.dialog-image');
-      image.src = link.dataset.figure;
-      image.alt = link.dataset.caption;
-      dialog.querySelector('#figure-caption').textContent = link.dataset.caption;
-      dialog.showModal();
-      document.body.classList.add('dialog-open');
-    });
-  }
+  main.addEventListener('click',(event)=>{
+    const link = event.target.closest('[data-figure]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const image = dialog.querySelector('.dialog-image');
+    image.src = link.dataset.figure;
+    image.alt = link.dataset.caption;
+    dialog.querySelector('#figure-caption').textContent = link.dataset.caption;
+    dialog.showModal();
+    document.body.classList.add('dialog-open');
+  });
   dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
   dialog.addEventListener('click',(event)=>{
